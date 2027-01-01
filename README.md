@@ -1,8 +1,23 @@
 # Uniform noise and symmetric log-concave channels
 
-This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 9. The [blueprint](docs/Blueprint.md) maps the proofs to manuscript labels and tracks remaining obligations.
+This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 9. The [blueprint](docs/Blueprint.md) maps the proofs to manuscript labels and explains where the Lean arguments differ from the manuscript.
 
-**Theorem 2, Lemmas 3, 5, 7 and 9, and Propositions 6, 8 and 10 are proved. Lemma 4 and Theorem 1 are open.** The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
+**All ten numbered results are proved in Lean**, including the equality cases of both main theorems. The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
+
+| Manuscript | Checked declaration |
+|---|---|
+| Theorem 1 | [`capacity_theorem : CapacityStatement`](UnifBest/Localization.lean) |
+| Theorem 2 | [`moment_theorem : MomentStatement`](UnifBest/Moments.lean) |
+| Lemma 3 | [`uniform_channel`](UnifBest/UniformSolution.lean) |
+| Lemma 4 | [`localization`](UnifBest/Localization.lean) |
+| Lemma 5 | [`width_lemma`](UnifBest/Width.lean) |
+| Proposition 6 | [`support_finite_ae`, `support_infinite_ae`](UnifBest/Support.lean) |
+| Lemma 7 | [`truncated_drop_of_survival`](UnifBest/Drop.lean) |
+| Proposition 8 | [`IsNoise.high_multiplier`](UnifBest/Support.lean) |
+| Lemma 9 | [`IsNoise.peak`](UnifBest/Peak.lean) |
+| Proposition 10 | [`IsNoise.low_multiplier`](UnifBest/Peak.lean) |
+
+Import `UnifBest` and open the `UnifBest` namespace to use these results. [Audit.lean](Audit.lean) checks both main theorems against the original statements and again with the quantifiers and equality cases written out.
 
 ## Moment interpolation
 
@@ -19,7 +34,7 @@ This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capaci
 
 ## Channel capacity
 
-[CapacityStatement](UnifBest/Statements.lean) quantifies over **all** input laws with finite second moment at most the power budget. This includes discrete and singular inputs. The comparison and uniqueness must hold at every fixed pair of positive parameters.
+[CapacityStatement](UnifBest/Statements.lean) quantifies over **all** input laws with finite second moment at most the power budget. This includes discrete and singular inputs. Theorem 1 proves the comparison and uniqueness at every fixed pair of positive parameters.
 
 [UnifBest.regularity_theorem](UnifBest/CapacityBounds.lean) proves the original `RegularityStatement`, including finite capacity. [UnifBest.uniform_channel](UnifBest/UniformSolution.lean) proves Lemma 3 for all positive parameters. The construction of a maximizing input and the existence and uniqueness of the multiplier have local proofs.
 
@@ -44,9 +59,11 @@ This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capaci
 
 [Lemma 9 and Proposition 10](UnifBest/Peak.lean) prove the peak estimate (47) and the low multiplier comparison. Together the two multiplier ranges give `UnifBest.reduced_comparison`, the hypothesis of Lemma 4.
 
-## Remaining work
+## Localization and the capacity theorem
 
-[Lemma 4](docs/Blueprint.md#localization--open) must extend (33) to every nonuniform symmetric log-concave competitor. [ChannelConvex](UnifBest/ChannelConvex.lean), [NoiseDistance](UnifBest/NoiseDistance.lean) and [ScaleCapacity](UnifBest/ScaleCapacity.lean) prove convexity of the penalized capacity, strict convexity of the perturbation and the scaling identity. The conclusion of Lemma 4 is exactly the input to [`capacity_of_strict_penalized`](UnifBest/UniformSolution.lean).
+[Lemma 4](UnifBest/Localization.lean) extends the strict comparison to all nonuniform competitors. [Decomposition](UnifBest/Decomposition.lean) rules out any bounded-support maximizer whose log-density bends after the plateau. [CompactAll](UnifBest/CompactAll.lean) and [PenalizedContinuity](UnifBest/PenalizedContinuity.lean) allow passage to unbounded supports and then to zero perturbation. The proof keeps the distance to uniform through both limits to preserve uniqueness.
+
+[Translation](UnifBest/Translation.lean) identifies all maximizers when the symmetry center is arbitrary. [GaussianGain](UnifBest/GaussianGain.lean) proves the Gaussian capacity formula, the maximum gain, the strict finite-power bound and its high-power limit.
 
 ## Reproduce the checks
 
@@ -57,4 +74,4 @@ lake exe cache get UnifBest.lean
 ./check.sh
 ```
 
-The compiler and dependencies are pinned. The [check script](check.sh) follows the inventory and replay procedure of [awgn-lean](https://github.com/ZephyrZhng/awgn-lean/blob/main/check.sh). It compares source files with the public imports, builds with warnings as errors, runs [Audit.lean](Audit.lean), and replays each project module through Lean's kernel. The audit checks private declarations as well as public proofs and permits only `propext`, `Classical.choice` and `Quot.sound`. Defining an open proposition does not count as proving it.
+The compiler and dependencies are pinned. The [check script](check.sh) follows the inventory and replay procedure of [awgn-lean](https://github.com/ZephyrZhng/awgn-lean/blob/main/check.sh). It compares source files with the public imports, builds with warnings as errors, runs [Audit.lean](Audit.lean), and replays each project module through Lean's kernel. The audit checks private declarations as well as public proofs and permits only `propext`, `Classical.choice` and `Quot.sound`.

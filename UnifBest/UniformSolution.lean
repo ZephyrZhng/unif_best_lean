@@ -64,8 +64,8 @@ theorem IsNoise.goal_iff_target (h : IsNoise v f) (hl : 0 < l) (hv : 0 < v) :
         entropy f - log (2 * v) + outputLoss l (law f) := by
   rw [← uniform_penalized hl hv, h.penalizedCapacity_lt_uniform_iff_residue hl hv]
 
-/-- The exact open inequality (33), after localization has been removed.
-The definition carries no proof. -/
+/-- Inequality (33) for the full class of competitors. Its proof is
+`strict_penalized_comparison` in `Localization`. -/
 @[expose] def StrictPenalizedComparison : Prop :=
   ∀ l v : ℝ, 0 < l → 0 < v → ∀ f : ℝ → ℝ, IsNoise v f → law f ≠ uniformLaw v →
     penalizedCapacity l (law f) < uniformJ (l * v ^ 2)

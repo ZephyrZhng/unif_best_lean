@@ -12,7 +12,11 @@ definition only. A proof is a separate declaration.
 
 open Lean
 
-#check (UnifBest.CapacityStatement : Prop)
+#check (UnifBest.capacity_theorem : UnifBest.CapacityStatement)
+#print axioms UnifBest.capacity_theorem
+#check (UnifBest.localization : UnifBest.ReducedComparison → UnifBest.StrictPenalizedComparison)
+#print axioms UnifBest.localization
+#print axioms UnifBest.strict_penalized_comparison
 #check (UnifBest.moment_theorem : UnifBest.MomentStatement)
 #print axioms UnifBest.moment_theorem
 #print axioms UnifBest.entropy_sharp
@@ -46,7 +50,26 @@ open Lean
 #print axioms UnifBest.IsNoise.noiseDistance_strict
 #print axioms UnifBest.IsNoise.penalizedCapacity_scale
 
--- Repeat the target without unwrapping a named proposition by hand.
+#print axioms UnifBest.IsNoise.tendsto_penalizedCapacity
+#print axioms UnifBest.compact_noise_all
+#print axioms UnifBest.IsNoise.approximate_bounded
+#print axioms UnifBest.IsNoise.decompose
+#print axioms UnifBest.IsNoise.straight_scaled_representation
+#print axioms UnifBest.IsNoise.residue_comparison
+#print axioms UnifBest.laplace_capacity_lt
+#print axioms UnifBest.translated_maximizers
+#print axioms UnifBest.gaussian_capacity
+#print axioms UnifBest.gaussian_gain_isGreatest
+#print axioms UnifBest.uniform_gaussian_gain_lt
+#print axioms UnifBest.uniform_gaussian_gain_tendsto
+
+-- Check both main results against explicit statements as well.
+example (u v : ℝ) (hu : 0 < u) (hv : 0 < v) (f : ℝ → ℝ) (hf : UnifBest.IsNoise v f) :
+    UnifBest.capacity u (UnifBest.law f) ≤ UnifBest.capacity u (UnifBest.uniformLaw v) ∧
+    (UnifBest.capacity u (UnifBest.law f) = UnifBest.capacity u (UnifBest.uniformLaw v) ↔
+      UnifBest.law f = UnifBest.uniformLaw v) :=
+  UnifBest.capacity_theorem u v hu hv f hf
+
 example (v : ℝ) (hv : 0 < v) (f : ℝ → ℝ) (hf : UnifBest.IsNoise v f)
     (k : ℕ) (hk : k = 1 ∨ k = 2) :
     UnifBest.absMoment f k ≤ UnifBest.interpolatedMoment f k ∧
