@@ -27,6 +27,8 @@ open Lean
 #check (UnifBest.capacity_of_strict_penalized :
   UnifBest.StrictPenalizedComparison → UnifBest.CapacityStatement)
 #print axioms UnifBest.capacity_of_strict_penalized
+#print axioms UnifBest.Jacobi.triple_product_limit
+#print axioms UnifBest.width_lemma
 #print axioms UnifBest.truncated_drop_of_survival
 #print axioms UnifBest.IsNoise.high_finite
 #print axioms UnifBest.IsNoise.high_infinite

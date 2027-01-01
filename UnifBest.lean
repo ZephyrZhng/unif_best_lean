@@ -15,6 +15,7 @@ public import UnifBest.ExponentialTail
 public import UnifBest.Extremizers
 public import UnifBest.Flat
 public import UnifBest.Flow
+public import UnifBest.FourierProduct
 public import UnifBest.Gain
 public import UnifBest.GaussianInput
 public import UnifBest.GaussianResidue
@@ -24,6 +25,12 @@ public import UnifBest.High
 public import UnifBest.HighSNR
 public import UnifBest.Induction
 public import UnifBest.Interpolation
+public import UnifBest.Jacobi
+public import UnifBest.JacobiFinite
+public import UnifBest.JacobiLimit
+public import UnifBest.Lambert
+public import UnifBest.LambertBounds
+public import UnifBest.LambertDerivative
 public import UnifBest.Model
 public import UnifBest.Moments
 public import UnifBest.Multiplier
@@ -34,6 +41,7 @@ public import UnifBest.Residue
 public import UnifBest.ResidueEquality
 public import UnifBest.Slope
 public import UnifBest.SmallMultiplier
+public import UnifBest.SpatialProduct
 public import UnifBest.Split
 public import UnifBest.Statements
 public import UnifBest.Tail
@@ -41,9 +49,12 @@ public import UnifBest.TailComparison
 public import UnifBest.TailMoments
 public import UnifBest.TestDensity
 public import UnifBest.Theta
+public import UnifBest.ThetaFourier
 public import UnifBest.Triangle
 public import UnifBest.TriangleIntegral
 public import UnifBest.Truncated
 public import UnifBest.UniformChannel
 public import UnifBest.UniformSolution
+public import UnifBest.Width
+public import UnifBest.WidthCalculus
 public import UnifBest.Widths

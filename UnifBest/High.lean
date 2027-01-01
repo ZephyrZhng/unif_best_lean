@@ -1,6 +1,7 @@
 module
 
 public import UnifBest.Widths
+public import UnifBest.Width
 public import UnifBest.ExponentialTail
 public import UnifBest.Drop
 public import UnifBest.Gain
@@ -9,12 +10,11 @@ public import UnifBest.TriangleIntegral
 public import UnifBest.UniformChannel
 
 /-!
-# Proposition 8 assuming the width and support inequalities
+# Proposition 8 assuming the support inequality
 
 For a noise with a plateau, (44) bounds the fractional gain from matching
 the variance. In the high multiplier range this pays for the triangular
-error in (45). We isolate exactly the two comparisons from (35) and (39)
-that are still needed, including the infinite support case.
+error in (45). Lemma 5 supplies (35) in both cases. We still need (39).
 -/
 
 public section
@@ -82,17 +82,14 @@ private theorem high_compare {cost gain J J' J₀ ρ : ℝ}
   apply lt_of_mul_lt_mul_left _ hM.le
   linarith only [hc, hw, mul_le_mul_of_nonneg_left hs hM.le]
 
-/-- Proposition 8 for a bounded exponential tail, conditional on the
-lower bound in (35) and the support bound (39) for this potential. -/
+/-- Proposition 8 for a bounded exponential tail, assuming
+the support bound (39) for this potential. -/
 theorem IsNoise.high_finite (h : IsNoise v f) (hv : 0 < v) (hl : 0 < l)
     (ht : 0 < t) (ht' : t ≤ 1) (hb : 0 < b) (hp : p = 1 - exp (-b))
     (hhalf : f 0 = 1 / 2)
     (hf : ∀ z : ℝ, 1 - t ≤ z →
       2 * f z = if z ≤ 1 - t + t * b / p then exp (-(p / t) * (z - (1 - t))) else 0)
     (hhigh : p / t ≤ 2 * l * (v ^ 2) ^ ((3 : ℝ)⁻¹))
-    (hwidth : let c := 1 - t + t * b / p
-              v < c → (1 - v ^ 2 / c ^ 2) / (5 * max 1 (l * v ^ 2)) <
-                uniformJ (l * v ^ 2) - uniformJ (l * c ^ 2))
     (hsupport : let c := 1 - t + t * b / p
                 penalizedCapacity l (law f) ≤ uniformJ (l * c ^ 2) +
                   (∫ z in Ioc (1 - t) c, max (p / t - 2 * l * z) 0) ^ 2 / 8) :
@@ -117,14 +114,13 @@ theorem IsNoise.high_finite (h : IsNoise v f) (hv : 0 < v) (hl : 0 < l)
   have hcost := high_cost hl ht ht' hp₀ hp₁ hd hd' hW hM he rfl hhigh
     (triangle_integral_le (a := 1 - t) (c := 1 - t + t * b / p) hl (div_pos hp₀ ht))
   exact high_compare (hcost.trans_le (div_le_div_of_nonneg_right hgain (by norm_num)))
-    hsupport (hwidth hv')
+    hsupport (width_change_scaled hl hv hv')
 
 /-- Proposition 8 when the support is unbounded. The gain is one. -/
 theorem IsNoise.high_infinite (h : IsNoise v f) (hv : 0 < v) (hl : 0 < l)
     (ht : 0 < t) (ht' : t ≤ 1) (hhalf : f 0 = 1 / 2)
     (hfa : f (1 - t) = f 0)
     (hhigh : 1 / t ≤ 2 * l * (v ^ 2) ^ ((3 : ℝ)⁻¹))
-    (hwidth : 1 / (5 * max 1 (l * v ^ 2)) < uniformJ (l * v ^ 2))
     (hsupport : penalizedCapacity l (law f) ≤
       (∫ z in Ioi (1 - t), max (1 / t - 2 * l * z) 0) ^ 2 / 8) :
     penalizedCapacity l (law f) < uniformJ (l * v ^ 2) := by
@@ -134,6 +130,6 @@ theorem IsNoise.high_infinite (h : IsNoise v f) (hv : 0 < v) (hl : 0 < l)
     (triangle_integral (a := 1 - t) hl (one_div_pos.mpr ht)).le
   exact high_compare (J₀ := 0)
     (hcost.trans_le (div_le_div_of_nonneg_right hgain (by norm_num)))
-    (by rwa [zero_add]) (by rwa [sub_zero])
+    (by rwa [zero_add]) (by rw [sub_zero]; exact (width_change_infinite (by positivity)).1)
 
 end UnifBest

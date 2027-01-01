@@ -2,7 +2,7 @@
 
 **Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions**, Yihan Zhang. The reference is version 9 of `unif_best.tex`, SHA-256 `779f8756ee87122bc9390c4317e2c209996cf2e0294eb12ede7dd83cf3d784a0`.
 
-Theorem 2 and Lemmas 3 and 7 are complete. Theorem 1 and the six remaining numbered lemmas and propositions in its proof are open. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
+Theorem 2 and Lemmas 3, 5 and 7 are complete. Theorem 1 and the five remaining numbered lemmas and propositions in its proof are open. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
 
 ```mermaid
 flowchart TD
@@ -74,7 +74,11 @@ flowchart TD
 
 ## Comparing the two intervals
 
-**Lemma 5 (`lem:F`).** Prove monotonicity of the periodized Gaussian on $[0,v]$ and the two identities (37). These require Poisson summation, Jacobi's triple product in two forms, the harmonic mean value property and the Fourier sums at $0,\pi$ (DLMF 20.7.32, 20.5.9, 25.12.8). Justify averaging and differentiating the series. Use (38) to integrate the derivative bounds in (35), retaining the strict lower bound also as $z\to\infty$. Prove the loss estimate (36).
+**Lemma 5 (`lem:F`) — proved.** [UnifBest.width_lemma](../UnifBest/Width.lean) proves (35) and (36), with strictness also at infinity, and monotonicity on the closed half-period.
+
+1. [JacobiFinite](../UnifBest/JacobiFinite.lean) proves a finite product identity by the recurrence for Gaussian binomial coefficients. [JacobiLimit](../UnifBest/JacobiLimit.lean) passes to the limit under the bilateral sum and proves the logarithmic identity away from its zeros. [Jacobi](../UnifBest/Jacobi.lean) verifies both specializations.
+2. [ThetaFourier](../UnifBest/ThetaFourier.lean) uses Gaussian Poisson summation. In [FourierProduct](../UnifBest/FourierProduct.lean) the harmonic mean value property cancels the oscillating factors after integration. [SpatialProduct](../UnifBest/SpatialProduct.lean) translates by odd integers and computes the integral of $\log(1+e^{-x})$ via two absolutely integrable series and the Basel sum. This gives both identities (37).
+3. [Lambert](../UnifBest/Lambert.lean), [LambertDerivative](../UnifBest/LambertDerivative.lean) and [LambertBounds](../UnifBest/LambertBounds.lean) prove convergence, (38), monotonicity of the scaled derivative and the explicit constants. [WidthCalculus](../UnifBest/WidthCalculus.lean) uses the mean value theorem and splits the unbounded interval at a finite point to retain strictness.
 
 **Proposition 6 (`prop:support`).** Preserve the full hypotheses on the symmetric unimodal density. For finite $c$, assume an absolutely continuous, nondecreasing potential on $[0,c]$ and prove equimeasurability and the two concentration comparisons (40) for the rearranged output residue. Use data processing, Wang and Madiman's relative entropy rearrangement inequality at order one, Lemma 5 and (28) to get (41). For infinite $c$, use the output directly under the Lipschitz and finite second moment hypotheses. Apply Fubini in (42), then Pinsker's inequality and completion of the square to obtain (39).
 
@@ -82,7 +86,7 @@ flowchart TD
 
 **Proposition 8 (`prop:high`) — conditional.** [ExponentialTail](../UnifBest/ExponentialTail.lean) proves the length formula in (32) for a density of the stated form and the entropy identity (46). [Widths](../UnifBest/Widths.lean) expands the cube of $R$ and applies the moment inequalities to obtain $\lVert R\rVert_3 \le 1-t+t\lVert T\rVert_3$. [Gain](../UnifBest/Gain.lean) proves the scalar inequality in (44), including a direct proof at $p=1$. [TriangleIntegral](../UnifBest/TriangleIntegral.lean) evaluates the integral in (45) and [Triangle](../UnifBest/Triangle.lean) bounds its cost strictly in the high multiplier range.
 
-[IsNoise.high_finite and IsNoise.high_infinite](../UnifBest/High.lean) combine these results with Lemma 7. For a normalized noise law in the reduced family, the outstanding hypotheses are the lower bound in (35) and the bound (39) specialized to the exponential tail. Both retain the boundary $2\lambda\lVert R\rVert_3=\gamma$. The finite case derives $v<c$ from the positive gain.
+[IsNoise.high_finite and IsNoise.high_infinite](../UnifBest/High.lean) combine these results with Lemma 7. For a normalized noise law in the reduced family, the outstanding hypothesis is the bound (39) specialized to the exponential tail. Both retain the boundary $2\lambda\lVert R\rVert_3=\gamma$. The finite case derives $v<c$ from the positive gain.
 
 **Lemma 9 (`lem:peak`).** Equation (46) is proved in [ExponentialTail](../UnifBest/ExponentialTail.lean). For $0<t\le1/2$, use (18), (24) and (29) with the peak-matched test density. Pair the second derivatives at equal displacements in (48). The linear Taylor term averages to zero. Justify (49) by the finite third moment, bound both one-sided remainders and sum over residues modulo two to obtain (47).
 
