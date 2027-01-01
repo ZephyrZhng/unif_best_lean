@@ -2,7 +2,7 @@
 
 This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 9. The [blueprint](docs/Blueprint.md) maps the proofs to manuscript labels and tracks remaining obligations.
 
-**Theorem 2 and Lemma 3 are proved. Theorem 1 is open.** The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
+**Theorem 2 and Lemmas 3 and 7 are proved. Theorem 1 is open.** The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
 
 ## Moment interpolation
 
@@ -32,7 +32,15 @@ This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capaci
 | (25)–(29), periodized Gaussian and the dual certificate | [Theta](UnifBest/Theta.lean), [UniformChannel](UnifBest/UniformChannel.lean) |
 | Lemma 3, construction and multiplier | [CdfOutput](UnifBest/CdfOutput.lean), [Attainment](UnifBest/Attainment.lean), [SmallMultiplier](UnifBest/SmallMultiplier.lean), [Multiplier](UnifBest/Multiplier.lean), [UniformSolution](UnifBest/UniformSolution.lean) |
 
-The remaining input to [`capacity_of_strict_penalized`](UnifBest/UniformSolution.lean) is `StrictPenalizedComparison`, equation (33) for every nonuniform competitor. The manuscript addresses it by localization and separate comparisons at high and low multipliers. Lemmas 4, 5, 7 and 9 and Propositions 6, 8 and 10 remain open.
+## Truncated exponential tails
+
+[Lemma 7](UnifBest/Drop.lean) proves both bounds in (43) on any probability space for a random variable with rate-one exponential survival. [Truncated](UnifBest/Truncated.lean) computes the moments, and [DropSeries](UnifBest/DropSeries.lean) groups the same exceptional terms as the paper in the exponential series. [ExponentialTail](UnifBest/ExponentialTail.lean) identifies the corresponding superlevel lengths and proves (46).
+
+[Proposition 8](UnifBest/High.lean) has conditional proofs for finite and infinite supports. The estimates in (44) and the triangle integral in (45) are checked. The lower width bound from (35) and the support inequality (39) remain explicit hypotheses.
+
+## Remaining work
+
+The remaining input to [`capacity_of_strict_penalized`](UnifBest/UniformSolution.lean) is `StrictPenalizedComparison`, equation (33) for every nonuniform competitor. The manuscript addresses it by localization and separate comparisons at high and low multipliers. Lemmas 4, 5 and 9 and Propositions 6, 8 and 10 remain open.
 
 ## Reproduce the checks
 

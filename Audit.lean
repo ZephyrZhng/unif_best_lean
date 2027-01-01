@@ -27,6 +27,9 @@ open Lean
 #check (UnifBest.capacity_of_strict_penalized :
   UnifBest.StrictPenalizedComparison → UnifBest.CapacityStatement)
 #print axioms UnifBest.capacity_of_strict_penalized
+#print axioms UnifBest.truncated_drop_of_survival
+#print axioms UnifBest.IsNoise.high_finite
+#print axioms UnifBest.IsNoise.high_infinite
 
 -- Repeat the target without unwrapping a named proposition by hand.
 example (v : ℝ) (hv : 0 < v) (f : ℝ → ℝ) (hf : UnifBest.IsNoise v f)

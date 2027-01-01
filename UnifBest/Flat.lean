@@ -147,7 +147,7 @@ theorem excessLength_moments (hhalf : f 0 = 1 / 2) (ha : 0 ≤ a) (ha' : a < 1)
     norm_num [Nat.factorial] at he
     exact he
 
-private theorem radius_expansion (hhalf : f 0 = 1 / 2) (ha : 0 ≤ a) (ha' : a < 1)
+theorem radius_expansion (hhalf : f 0 = 1 / 2) (ha : 0 ≤ a) (ha' : a < 1)
     (hfa : f a = f 0) :
     v ^ 2 = a ^ 3 + (3 * a ^ 2 * (1 - a)) * (∫ u in Ioo (0 : ℝ) 1, excessLength f a u) +
       (3 * a * (1 - a) ^ 2) * (∫ u in Ioo (0 : ℝ) 1, excessLength f a u ^ 2) +

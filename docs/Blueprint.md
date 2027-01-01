@@ -2,7 +2,7 @@
 
 **Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions**, Yihan Zhang. The reference is version 9 of `unif_best.tex`, SHA-256 `779f8756ee87122bc9390c4317e2c209996cf2e0294eb12ede7dd83cf3d784a0`.
 
-Theorem 2 and Lemma 3 are complete. Theorem 1 and the seven remaining numbered lemmas and propositions in its proof are open. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
+Theorem 2 and Lemmas 3 and 7 are complete. Theorem 1 and the six remaining numbered lemmas and propositions in its proof are open. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
 
 ```mermaid
 flowchart TD
@@ -78,11 +78,13 @@ flowchart TD
 
 **Proposition 6 (`prop:support`).** Preserve the full hypotheses on the symmetric unimodal density. For finite $c$, assume an absolutely continuous, nondecreasing potential on $[0,c]$ and prove equimeasurability and the two concentration comparisons (40) for the rearranged output residue. Use data processing, Wang and Madiman's relative entropy rearrangement inequality at order one, Lemma 5 and (28) to get (41). For infinite $c$, use the output directly under the Lipschitz and finite second moment hypotheses. Apply Fubini in (42), then Pinsker's inequality and completion of the square to obtain (39).
 
-**Lemma 7 (`lem:drop`).** Derive (43) by conditioning the first arrival on the Poisson count. Establish the truncated moment identities and the conditional survival function. For the second bound, group the contributions at counts $2,3,4,6$ before bounding the remaining terms.
+**Lemma 7 (`lem:drop`) — proved.** [Truncated](../UnifBest/Truncated.lean) realizes the exponential waiting time as $-\log r$ for a uniform level $r$ and integrates its survival function. This accounts for the atom at the cutoff. [DropSeries](../UnifBest/DropSeries.lean) multiplies through by the normalizing factor and compares the exponential series two indices apart. For the second bound it keeps the terms through count six, giving the polynomial $105-11b-b^2+b^4/48$ from the paper. [UnifBest.truncated_drop_of_survival](../UnifBest/Drop.lean) transports both inequalities (43) to any probability space with the stated survival function.
 
-**Proposition 8 (`prop:high`).** When $2\lambda\lVert R\rVert_3\ge\gamma$, combine Minkowski's inequality and Lemma 7 in (44), passing to $p=1$ by a limit. Bound (45) using Proposition 6. Compare both the cost and its product with $\lambda v^2$ at $w=\lVert R\rVert_3$. Lemma 5 then gives strictness in (33).
+**Proposition 8 (`prop:high`) — conditional.** [ExponentialTail](../UnifBest/ExponentialTail.lean) proves the length formula in (32) for a density of the stated form and the entropy identity (46). [Widths](../UnifBest/Widths.lean) expands the cube of $R$ and applies the moment inequalities to obtain $\lVert R\rVert_3 \le 1-t+t\lVert T\rVert_3$. [Gain](../UnifBest/Gain.lean) proves the scalar inequality in (44), including a direct proof at $p=1$. [TriangleIntegral](../UnifBest/TriangleIntegral.lean) evaluates the integral in (45) and [Triangle](../UnifBest/Triangle.lean) bounds its cost strictly in the high multiplier range.
 
-**Lemma 9 (`lem:peak`).** Prove (46). For $0<t\le1/2$, use (18), (24) and (29) with the peak-matched test density. Pair the second derivatives at equal displacements in (48). The linear Taylor term averages to zero. Justify (49) by the finite third moment, bound both one-sided remainders and sum over residues modulo two to obtain (47).
+[IsNoise.high_finite and IsNoise.high_infinite](../UnifBest/High.lean) combine these results with Lemma 7. For a normalized noise law in the reduced family, the outstanding hypotheses are the lower bound in (35) and the bound (39) specialized to the exponential tail. Both retain the boundary $2\lambda\lVert R\rVert_3=\gamma$. The finite case derives $v<c$ from the positive gain.
+
+**Lemma 9 (`lem:peak`).** Equation (46) is proved in [ExponentialTail](../UnifBest/ExponentialTail.lean). For $0<t\le1/2$, use (18), (24) and (29) with the peak-matched test density. Pair the second derivatives at equal displacements in (48). The linear Taylor term averages to zero. Justify (49) by the finite third moment, bound both one-sided remainders and sum over residues modulo two to obtain (47).
 
 **Proposition 10 (`prop:low`).** When $2\lambda\lVert R\rVert_3\le\gamma$, split at $t=1/2$. For $t\ge1/2$, use (8), (15), (20), (22) and (36) to show that (50) exceeds the residue loss. For $t\le1/2$, use Lemma 9 and both upper bounds in (35) to control the width cost and its product with the Taylor error. Prove their sum is strictly less than $tr$. Certify all scalar estimates by exact inequalities.
 
