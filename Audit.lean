@@ -36,6 +36,7 @@ open Lean
 #print axioms UnifBest.truncated_drop_of_survival
 #print axioms UnifBest.IsNoise.high_finite
 #print axioms UnifBest.IsNoise.high_infinite
+#print axioms UnifBest.reflection_identity
 #print axioms UnifBest.support_finite_ae
 #print axioms UnifBest.support_infinite_ae
 #print axioms UnifBest.IsNoise.high_multiplier
@@ -66,6 +67,10 @@ open Lean
 #print axioms UnifBest.extended_penalizedCapacity_dual
 #print axioms UnifBest.reduced_family
 #print axioms UnifBest.CenteredDensity.high_snr
+#print axioms UnifBest.twoIntervals.fixed_variance
+#print axioms UnifBest.twoIntervals.not_logConcave
+#print axioms UnifBest.twoIntervals.gaussian_information_lower
+#print axioms UnifBest.two_intervals_unbounded
 #print axioms UnifBest.asymmetric_counterexample
 #print axioms UnifBest.centeredExponential.uniform_lt_of_two_mul_sq_le
 

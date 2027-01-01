@@ -27,7 +27,7 @@ variable {l : ℝ}
 /-- The second derivative in the paired Taylor remainders of Lemma 9. -/
 @[expose] noncomputable def curvature (l : ℝ) : ℝ → ℝ := deriv (deriv (uniformLoss l 1))
 
-/-- The lattice expansion in (11) realizes the loss as the cumulant
+/-- The lattice expansion in (27) realizes the loss as the cumulant
 generating function of a finite discrete measure. -/
 theorem loss_analytic (hl : 0 < l) (x : ℝ) : AnalyticAt ℝ (uniformLoss l 1) x := by
   let X (k : ℤ) := -4 * l * (k : ℝ)

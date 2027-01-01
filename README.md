@@ -1,6 +1,6 @@
 # Uniform noise and symmetric log-concave channels
 
-This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 9. The [blueprint](docs/Blueprint.md) maps the proofs to manuscript labels and explains where the Lean arguments differ from the manuscript.
+This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 10. The [blueprint](docs/Blueprint.md) explains the proofs. The [equation index](docs/Equations.md) links each of the 50 numbered displays to Lean definitions and results.
 
 **All ten numbered results are proved in Lean**, including the equality cases of both main theorems. The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
 
@@ -47,6 +47,8 @@ Import `UnifBest` and open the `UnifBest` namespace to use these results. [Audit
 | (25)–(29), periodized Gaussian and the dual certificate | [Theta](UnifBest/Theta.lean), [UniformChannel](UnifBest/UniformChannel.lean) |
 | Lemma 3, construction and multiplier | [CdfOutput](UnifBest/CdfOutput.lean), [Attainment](UnifBest/Attainment.lean), [SmallMultiplier](UnifBest/SmallMultiplier.lean), [Multiplier](UnifBest/Multiplier.lean), [UniformSolution](UnifBest/UniformSolution.lean) |
 
+[TwoIntervals](UnifBest/TwoIntervals.lean) proves the example in the introduction. Without log-concavity, even symmetric densities at a fixed positive variance give arbitrarily large capacity at every positive power.
+
 [AsymmetricExample](UnifBest/AsymmetricExample.lean) proves that the comparison can reverse when symmetry is dropped. The centered exponential of variance $\sigma^2$ strictly beats uniform noise of that variance whenever $u\ge 2\sigma^2$. This is a sufficient threshold.
 
 ## Width comparison
@@ -59,7 +61,7 @@ Import `UnifBest` and open the `UnifBest` namespace to use these results. [Audit
 
 [Lemma 7](UnifBest/Drop.lean) proves both bounds in (43) on any probability space for a random variable with rate-one exponential survival. [Truncated](UnifBest/Truncated.lean) computes the moments, and [DropSeries](UnifBest/DropSeries.lean) groups the same exceptional terms as the paper in the exponential series. [ExponentialTail](UnifBest/ExponentialTail.lean) identifies the corresponding superlevel lengths and proves (46).
 
-[Proposition 6](UnifBest/Support.lean) proves (39) for finite and infinite supports without a log-concavity hypothesis. The proof uses a dual test density and Hoeffding's lemma. [Proposition 8](UnifBest/Support.lean) applies (39) and Lemma 5 to the normalized family, including the boundary of the high multiplier range.
+[Proposition 6](UnifBest/Support.lean) proves (39) for finite and infinite supports without a log-concavity hypothesis. The [reflection identity](UnifBest/ShiftOrder.lean) (40) reduces the dual bound to the zero input symbol. Equations (41)–(42) construct the [test density](UnifBest/ResidueTilt.lean) and [slope corrections](UnifBest/SupportPotential.lean). [Proposition 8](UnifBest/Support.lean) applies (39) and Lemma 5 to the normalized family, including the boundary of the high multiplier range.
 
 [Lemma 9 and Proposition 10](UnifBest/Peak.lean) prove the peak estimate (47) and the low multiplier comparison. Together the two multiplier ranges give `UnifBest.reduced_comparison`, the hypothesis of Lemma 4.
 
@@ -79,3 +81,5 @@ lake exe cache get UnifBest.lean
 ```
 
 The compiler and dependencies are pinned. The [check script](check.sh) follows the inventory and replay procedure of [awgn-lean](https://github.com/ZephyrZhng/awgn-lean/blob/main/check.sh). It compares source files with the public imports, builds with warnings as errors, runs [Audit.lean](Audit.lean), and replays each project module through Lean's kernel. The audit checks private declarations as well as public proofs and permits only `propext`, `Classical.choice` and `Quot.sound`.
+
+When the manuscript is available locally, run `python3 check-paper.py ../unif_best.tex` after compiling the paper and building Lean. This checks the source revision, the numbers and labels in the LaTeX auxiliary file, and the Lean names in the equation index. Correspondence of the mathematical arguments requires review of the proofs.

@@ -1,8 +1,8 @@
 # Proof blueprint
 
-**Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions**, Yihan Zhang. The reference is version 9 of `unif_best.tex`, SHA-256 `779f8756ee87122bc9390c4317e2c209996cf2e0294eb12ede7dd83cf3d784a0`.
+**Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions**, Yihan Zhang. The reference is version 10 of `unif_best.tex`, SHA-256 `95c696c1e7f7eb41e52e6f3d45f238992b4856658b16f07b2bc1dfd2e6fbc7d9`.
 
-All ten numbered statements are proved. The [index of declarations](../README.md) gives the entry point for each one. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
+All ten numbered statements are proved. The [index of declarations](../README.md) gives the entry point for each one. The [equation index](Equations.md) links (1)–(50) to the corresponding Lean declarations. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
 
 ```mermaid
 flowchart TD
@@ -29,6 +29,15 @@ flowchart TD
     A --> T1["Theorem 1 · Capacity"]
     L3 --> T1
 ```
+
+## Reading the paper with Lean
+
+Version 10 keeps the ten numbered results and the numbering of all later equations. Within Proposition 6 the labels `eqn:reflection`, `eqn:lift` and `eqn:corrections` replace version 9's `eqn:order`, `eqn:spread` and `eqn:area` respectively. The original model and target statements are unchanged.
+
+- The paper uses $u$ for power, $v$ for the half-width with $v^2=3\sigma^2$, and $\lambda$ for the multiplier. Lean typically writes these as `u`, `v`, `l`. The uniform law uses the half-open interval. Every equality case is independent of the representative of the density.
+- In (11) the density of $|Z|$ on the positive half-line is $2f$. Lean's `tail` integrates $f$. The factor of two cancels in $d(b)$ and $x(b)$, and both sides of (16) are divided by two. For superlevel sets the uniform random level is scaled to $(0,1)$. The two conventions give the same random radius.
+- The paper cites Zhang for the input distribution function and the range of $Q_v$, Ghourchian, Gohari and Amini for uniform continuity of entropy, and Jacobi's triple product for (37). Lean proves the required instances. The scope is the paper's results and the supporting arguments they use. The cited works' broader results are background.
+- In (39)–(42) the infinite-support case has its own theorems. Here the residue is the identity, $H=L=0$ and only $B$ is needed. The proof never interprets infinity as a real number. The same convention applies to (35) and (44).
 
 ## What the statements must preserve
 
@@ -60,6 +69,8 @@ flowchart TD
 
 ### Further capacity results
 
+[TwoIntervals](../UnifBest/TwoIntervals.lean) checks the example preceding (3). For $0<2\delta<v$, the centers are $\pm\sqrt{v^2/3-\delta^2/3}$. The law is symmetric and the intervals are disjoint. Its entropy is $\log(4\delta)$. The Gaussian input bound gives `two_intervals_unbounded`. The endpoints chosen in Lean do not affect the law.
+
 [CapacityBounds](../UnifBest/CapacityBounds.lean) proves `RegularityStatement`, both inequalities in (3), and uniqueness of the entropy minimizer. [GaussianInput](../UnifBest/GaussianInput.lean) applies the golden formula in both orders to get the Gaussian-input lower bound. [GeneralHighSNR](../UnifBest/GeneralHighSNR.lean) proves (5) and the limiting capacity difference for centered densities of finite variance and finite differential entropy. [HighSNR](../UnifBest/HighSNR.lean) deduces eventual strict optimality against each fixed nonuniform symmetric log-concave competitor.
 
 [AsymmetricExample](../UnifBest/AsymmetricExample.lean) proves the necessity of the symmetry condition by a centered exponential law. For each $\sigma>0$ the law has variance $\sigma^2$, is log-concave and lacks a symmetry center. Its entropy is $1+\log\sigma$. Applying (5) with $e^2<8$ gives a strict advantage over uniform noise as soon as $u\ge2\sigma^2$. This calculation needs no classification of all nonsymmetric entropy minimizers.
@@ -85,16 +96,17 @@ flowchart TD
 2. [ThetaFourier](../UnifBest/ThetaFourier.lean) uses Gaussian Poisson summation. In [FourierProduct](../UnifBest/FourierProduct.lean) the harmonic mean value property cancels the oscillating factors after integration. [SpatialProduct](../UnifBest/SpatialProduct.lean) translates by odd integers and computes the integral of $\log(1+e^{-x})$ via two absolutely integrable series and the Basel sum. This gives both identities (37).
 3. [Lambert](../UnifBest/Lambert.lean), [LambertDerivative](../UnifBest/LambertDerivative.lean) and [LambertBounds](../UnifBest/LambertBounds.lean) prove convergence, (38), monotonicity of the scaled derivative and the explicit constants. [WidthCalculus](../UnifBest/WidthCalculus.lean) uses the mean value theorem and splits the unbounded interval at a finite point to retain strictness.
 
-**Proposition 6 (`prop:support`) — proved.** [Support](../UnifBest/Support.lean) proves (39) for both supports with equality of densities almost everywhere. The [bounded noise](../UnifBest/BoundedNoise.lean) and [test-density](../UnifBest/BoundedTest.lean) lemmas require no log-concavity. A direct dual argument proves the same conclusion. The separate rearrangement identities (40)–(42) in the manuscript are bypassed.
+**Proposition 6 (`prop:support`) — proved.** [Support](../UnifBest/Support.lean) proves (39) for both supports with equality of densities almost everywhere. The [bounded noise](../UnifBest/BoundedNoise.lean) and [test-density](../UnifBest/BoundedTest.lean) lemmas require no log-concavity. The proof uses the same dual test in the paper and in Lean.
 
-- Write $K=\log\Theta_{\lambda,c}$ and $L=\lambda y^2+K$. On $[0,c]$ take $B(0)=H(0)=0$, $B'=[V'-2\lambda y]_+$ and $H'=[V'-B'+K']_+$. [SupportPotential](../UnifBest/SupportPotential.lean) proves that $B,H,L-H,V-B-H$ and $B+H-V-K$ are nondecreasing. This uses Lemma 5 and convexity of $L$.
-- Tilt the original density on a period by $e^{B+H}$ and lift to the line with the [uniform conditional density on each residue](../UnifBest/ResidueTilt.lean). The logarithm of this test plus the quadratic is nondecreasing in the absolute residue. [Reflection](../UnifBest/ShiftOrder.lean) shows its expectation is smallest at zero shift. Thus the [dual certificate](../UnifBest/ShiftCertificate.lean) only needs the cost at zero.
-- The [normalization estimate](../UnifBest/TiltCost.lean) follows by an exponential tangent and Hoeffding's lemma for $B$. The range of $B$ gives exactly the squared integral in (39) divided by eight. The expectations of $H$ under the tilted weight and of $L-H$ under the original density are at most their respective uniform averages. Their sum is at most $J(\lambda c^2)$. See [SupportFinite](../UnifBest/SupportFinite.lean).
+- [ShiftOrder](../UnifBest/ShiftOrder.lean) proves `reflection_identity` (40) for any measure-preserving involution with the two product integrals finite. The sign follows from the opposite orders of the two factors as functions of radius. `shift_order` and `shift_order_real` apply it on the circle and the line.
+- Write $K=\log\Theta_{\lambda,c}$ and $L=\lambda y^2+K$. On $[0,c]$ take $B(0)=H(0)=0$, $B'=[V'-2\lambda y]_+$ and $H'=[V'-B'+K']_+$. [SupportPotential](../UnifBest/SupportPotential.lean) constructs (42) and proves that $B,H,L-H,V-B-H$ and $B+H-V-K$ are nondecreasing. This uses Lemma 5 and convexity of $L$.
+- Tilt the original density on a period by $e^{B+H}$ and lift to the line as in (41). [ResidueTilt](../UnifBest/ResidueTilt.lean) multiplies the optimal uniform-channel output by $2c\,w(|[y]_c|)$, so the conditional probabilities on each residue class remain those of the Gaussian. The logarithm of this test plus the quadratic is nondecreasing in the absolute residue. [Reflection](../UnifBest/ShiftOrder.lean) shows its expectation is smallest at zero shift. Thus the [dual certificate](../UnifBest/ShiftCertificate.lean) only needs the cost at zero.
+- The [normalization estimate](../UnifBest/TiltCost.lean) uses the supporting-line form of Jensen's inequality and Hoeffding's lemma for $B$. The range of $B$ gives exactly the squared integral in (39) divided by eight. The expectations of $H$ under the tilted weight and of $L-H$ under the original density are at most their respective uniform averages. Their sum is at most $J(\lambda c^2)$. See [SupportFinite](../UnifBest/SupportFinite.lean).
 - On the entire line [SupportInfinite](../UnifBest/SupportInfinite.lean) uses just $B$. The Lipschitz hypothesis makes its derivative vanish outside a bounded interval. A shift again increases the expected potential.
 
 **Lemma 7 (`lem:drop`) — proved.** [Truncated](../UnifBest/Truncated.lean) realizes the exponential waiting time as $-\log r$ for a uniform level $r$ and integrates its survival function. This accounts for the atom at the cutoff. [DropSeries](../UnifBest/DropSeries.lean) multiplies through by the normalizing factor and compares the exponential series two indices apart. For the second bound it keeps the terms through count six, giving the polynomial $105-11b-b^2+b^4/48$ from the paper. [UnifBest.truncated_drop_of_survival](../UnifBest/Drop.lean) transports both inequalities (43) to any probability space with the stated survival function.
 
-**Proposition 8 (`prop:high`) — proved.** [ExponentialTail](../UnifBest/ExponentialTail.lean) proves the length formula in (32) for a density of the stated form and the entropy identity (46). [Widths](../UnifBest/Widths.lean) expands the cube of $R$ and applies the moment inequalities to obtain $\lVert R\rVert_3 \le 1-t+t\lVert T\rVert_3$. [Gain](../UnifBest/Gain.lean) proves the scalar inequality in (44), including a direct proof at $p=1$. [TriangleIntegral](../UnifBest/TriangleIntegral.lean) evaluates the integral in (45) and [Triangle](../UnifBest/Triangle.lean) bounds its cost strictly in the high multiplier range.
+**Proposition 8 (`prop:high`) — proved.** [ExponentialTail](../UnifBest/ExponentialTail.lean) proves the length formula in (32) for a density of the stated form and the rate identity (46). [Widths](../UnifBest/Widths.lean) expands the cube of $R$ and applies the moment inequalities to obtain $\lVert R\rVert_3 \le 1-t+t\lVert T\rVert_3$. [Gain](../UnifBest/Gain.lean) proves the scalar inequality in (44), including a direct proof at $p=1$. [TriangleIntegral](../UnifBest/TriangleIntegral.lean) evaluates the integral in (45) and [Triangle](../UnifBest/Triangle.lean) bounds its cost strictly in the high multiplier range.
 
 [IsNoise.high_multiplier](../UnifBest/Support.lean) combines the two cases of [High](../UnifBest/High.lean) with the specialization of (39) to the piecewise linear potential in [ExponentialSupport](../UnifBest/ExponentialSupport.lean). Both include the boundary $2\lambda\lVert R\rVert_3=\gamma$. The finite case derives $v<c$ from positive gain.
 
@@ -104,7 +116,7 @@ flowchart TD
 2. [RadiusVariance](../UnifBest/RadiusVariance.lean) proves the centered second moment identity and the finite third moment used by [IntegratedRemainder](../UnifBest/IntegratedRemainder.lean) to exchange the two integrals. The mean radius is one, cancelling the linear term in (49).
 3. [OneSided](../UnifBest/OneSided.lean) bounds both one-sided second moments, including the atom at the finite cutoff. [RemainderBound](../UnifBest/RemainderBound.lean) uses the signed difference and the periodic curvature to obtain the constant in (47).
 
-**Proposition 10 (`prop:low`) — proved.** [TailParameters](../UnifBest/TailParameters.lean) identifies the right slope, excess variance and entropy. [LowLarge](../UnifBest/LowLarge.lean) proves the entropy gap (50) and controls the loss with an exponential bound on the Lambert series. [LowSmall](../UnifBest/LowSmall.lean) proves the two-cost estimate for smaller tail masses. [Low](../UnifBest/Low.lean) proves the comparison for $t\ge1/2$ and supplies the implication from (47) for $t\le1/2$. [Peak](../UnifBest/Peak.lean) discharges (47) and proves `IsNoise.low_multiplier` and `reduced_comparison`, covering both endpoints and the shared boundary of the multiplier ranges.
+**Proposition 10 (`prop:low`) — proved.** [TailParameters](../UnifBest/TailParameters.lean) identifies the right slope, excess variance and entropy. [LowLarge](../UnifBest/LowLarge.lean) proves the entropy gap (50). Putting $x=\sqrt t$ gives the convex function $x^{-3}+3x+2x^3$, bounded by its endpoint values. Thus $\rho\le5p/3$. The exponential estimate gives a loss at most $16p^2/225\le4r/45<r/10$. [LowSmall](../UnifBest/LowSmall.lean) controls the two costs and their product using $M=25tr/32$ for smaller tail masses. [Low](../UnifBest/Low.lean) proves the comparison for $t\ge1/2$ and supplies the implication from (47) for $t\le1/2$. [Peak](../UnifBest/Peak.lean) discharges (47) and proves `IsNoise.low_multiplier` and `reduced_comparison`, covering both endpoints and the shared boundary of the multiplier ranges.
 
 ## Closing the argument — Theorem 1 (`thm:cap`)
 
@@ -115,3 +127,5 @@ flowchart TD
 ## Checking the formalization
 
 [Audit.lean](../Audit.lean) type-checks both main results, the localization implication and the regularity result, prints the axiom dependencies of the principal proofs and checks all project declarations, including private ones. [check.sh](../check.sh) verifies the module list, treats warnings as errors and replays every project module through Lean's kernel. The table in the [README](../README.md) links each numbered statement to its proof.
+
+The optional [paper check](../check-paper.py) matches the source digest above, the labels and numbering of the compiled paper, and the Lean references in [Equations.md](Equations.md). It detects a change of revision or an unresolved reference. The comparison of the mathematics is independent of this check.

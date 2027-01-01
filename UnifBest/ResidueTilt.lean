@@ -20,7 +20,7 @@ namespace UnifBest
 
 variable {l c : ℝ} {R : ℝ → ℝ}
 
-/-- Replace the uniform residue density by the radial weight `R`. -/
+/-- Equation (41) replaces the uniform residue density by the radial weight `R`. -/
 @[expose] noncomputable def residueTilt (l c : ℝ) (R : ℝ → ℝ) (y : ℝ) : ℝ :=
   2 * c * uniformTest l c y * R |residue c y|
 

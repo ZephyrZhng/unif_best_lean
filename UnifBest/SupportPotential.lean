@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 # Splitting the potentials for the support comparison
 
 The excess of the slope of `V` over the quadratic slope gives the bounded
-correction `B` in (39). On a finite interval, the second correction `H`
+first correction in (42). On a finite interval, the second correction `H`
 retains the positive part of the remaining slope after adding `K`.
 -/
 

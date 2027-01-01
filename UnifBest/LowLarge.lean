@@ -2,6 +2,8 @@ module
 
 public import UnifBest.Width
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.Jensen
+import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -65,16 +67,44 @@ theorem low_large_entropy (ht : 1 / 2 ≤ t) (ht' : t ≤ 1)
   norm_num at h
   linarith only [h, mul_lt_mul_of_pos_right (large_log_bound ht ht') hr]
 
-/-- The width estimate raised to the third power. Factoring off `1 - t`
-and expanding at `1/2` leaves a polynomial with nonnegative coefficients. -/
+/-- Dividing the width polynomial by the cube of the square root of the
+tail mass gives a convex function. It suffices to check the endpoints. -/
 private theorem large_poly (ht : 1 / 2 ≤ t) (ht' : t ≤ 1) :
     (1 + 3 * t ^ 2 + 2 * t ^ 3) ^ 2 ≤ 36 * t ^ 3 := by
-  let y := t - 1 / 2
-  have hy : 0 ≤ y := sub_nonneg.mpr ht
-  rw [← sub_nonneg, show 36 * t ^ 3 - (1 + 3 * t ^ 2 + 2 * t ^ 3) ^ 2 =
-    (1 - t) * (4 * y ^ 5 + 26 * y ^ 4 + 67 * y ^ 3 + 119 / 2 * y ^ 2 +
-      20 * y + 1) by unfold y; ring]
-  exact mul_nonneg (sub_nonneg.mpr ht') (by positivity)
+  let F (x : ℝ) := (x ^ 3)⁻¹ + 3 * x + 2 * x ^ 3
+  have hc : ConvexOn ℝ (Ioi 0) F := by
+    have hn : ConvexOn ℝ (Ioi 0) (fun x : ℝ => (x ^ 3)⁻¹) := by
+      simpa only [zpow_neg, zpow_ofNat] using (convexOn_zpow (𝕜 := ℝ) (-3))
+    have hp := (convexOn_pow (𝕜 := ℝ) 3).subset Ioi_subset_Ici_self (convex_Ioi _)
+    exact (hn.add ((convexOn_id (convex_Ioi _)).smul (by norm_num : (0 : ℝ) ≤ 3))).add
+      (hp.smul (by norm_num : (0 : ℝ) ≤ 2))
+  let a := √(1 / 2 : ℝ)
+  have ha : 0 < a := by unfold a; positivity
+  have ha₂ : a ^ 2 = 1 / 2 := sq_sqrt (by norm_num)
+  have haF : F a ≤ 6 := by
+    have hi : (a ^ 3)⁻¹ = 4 * a := by
+      field_simp
+      nlinarith only [congrArg (fun z : ℝ => z ^ 2) ha₂]
+    unfold F
+    rw [hi, pow_succ, ha₂]
+    nlinarith only [ha₂]
+  have ht₀ : 0 < t := by linarith
+  let x := √t
+  have hx : 0 < x := sqrt_pos.mpr ht₀
+  have hx₂ : x ^ 2 = t := sq_sqrt ht₀.le
+  have hmem : x ∈ Icc a 1 := ⟨sqrt_le_sqrt ht, by nlinarith only [hx₂, ht']⟩
+  have hF : F x ≤ 6 := (hc.le_max_of_mem_Icc ha zero_lt_one hmem).trans
+    (max_le haF (by norm_num [F]))
+  have h : 1 + 3 * t ^ 2 + 2 * t ^ 3 ≤ 6 * x ^ 3 := by
+    calc
+      _ = F x * x ^ 3 := by
+        unfold F
+        rw [← hx₂, add_mul, add_mul, inv_mul_cancel₀ (by positivity : x ^ 3 ≠ 0)]
+        ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right hF (by positivity)
+  refine (pow_le_pow_left₀ (by positivity) h 2).trans_eq ?_
+  rw [← hx₂]
+  ring
 
 private theorem large_rho (ht : 1 / 2 ≤ t) (ht' : t ≤ 1)
     (hr' : r ≤ 1) (hp : 0 < p)

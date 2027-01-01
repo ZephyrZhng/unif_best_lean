@@ -26,13 +26,15 @@ private theorem pair_order (hw : AntitoneOn w s) (hD : MonotoneOn D s)
   · linarith only [mul_nonneg (sub_nonneg.mpr (hw ha hb h)) (sub_nonneg.mpr (hD ha hb h))]
   · linarith only [mul_nonneg (sub_nonneg.mpr (hw hb ha h)) (sub_nonneg.mpr (hD hb ha h))]
 
-private theorem reflection_order {μ : Measure ℝ} {T : ℝ → ℝ}
+/-- The identity in (40) for an arbitrary measure-preserving involution.
+Only integrability of the original and reflected products is needed.
+Monotonicity enters later, in determining the sign. -/
+theorem reflection_identity {μ : Measure ℝ} {T f P : ℝ → ℝ}
     (hT : MeasurePreserving T μ μ) (hinv : ∀ᵐ z ∂μ, T (T z) = z)
-    (hw : AntitoneOn w s) (hD : MonotoneOn D s)
-    (hs : ∀ᵐ z ∂μ, |z| ∈ s ∧ |T z| ∈ s)
-    (h₀ : Integrable (fun z => w |z| * D |z|) μ)
-    (h₁ : Integrable (fun z => w |z| * D |T z|) μ) :
-    (∫ z, w |z| * D |z| ∂μ) ≤ ∫ z, w |z| * D |T z| ∂μ := by
+    (h₀ : Integrable (fun z => f z * P z) μ)
+    (h₁ : Integrable (fun z => f z * P (T z)) μ) :
+    (∫ z, f z * P (T z) ∂μ) - (∫ z, f z * P z ∂μ) =
+      1 / 2 * ∫ z, (f z - f (T z)) * (P (T z) - P z) ∂μ := by
   have hcomp {F : ℝ → ℝ} (hF : Integrable F μ) :
       (∫ z, (F ∘ T) z ∂μ) = ∫ z, F z ∂μ := by
     have hmeas : AEStronglyMeasurable F (μ.map T) := by
@@ -42,13 +44,31 @@ private theorem reflection_order {μ : Measure ℝ} {T : ℝ → ℝ}
     rfl
   have h₀' := hT.integrable_comp_of_integrable h₀
   have h₁' := hT.integrable_comp_of_integrable h₁
-  have h := integral_mono_ae (h₀.add h₀') (h₁.add h₁') (by
-    filter_upwards [hinv, hs] with z hz hz'
-    simp only [Pi.add_apply, Function.comp_apply, hz]
-    exact pair_order hw hD hz'.1 hz'.2)
+  have he : (fun z => (f z - f (T z)) * (P (T z) - P z)) =ᵐ[μ]
+      (fun z => f z * P (T z) + f (T z) * P (T (T z)) - (f z * P z + f (T z) * P (T z))) := by
+    filter_upwards [hinv] with z hz
+    rw [hz]
+    ring
+  have h := integral_sub (h₁.add h₁') (h₀.add h₀')
   simp only [Pi.add_apply] at h
-  rw [integral_add h₀ h₀', integral_add h₁ h₁', hcomp h₀, hcomp h₁] at h
-  linarith only [h]
+  rw [integral_add h₁ h₁', integral_add h₀ h₀', hcomp h₁, hcomp h₀] at h
+  simp only [Function.comp_apply] at h
+  rw [integral_congr_ae he, h]
+  ring
+
+private theorem reflection_order {μ : Measure ℝ} {T : ℝ → ℝ}
+    (hT : MeasurePreserving T μ μ) (hinv : ∀ᵐ z ∂μ, T (T z) = z)
+    (hw : AntitoneOn w s) (hD : MonotoneOn D s)
+    (hs : ∀ᵐ z ∂μ, |z| ∈ s ∧ |T z| ∈ s)
+    (h₀ : Integrable (fun z => w |z| * D |z|) μ)
+    (h₁ : Integrable (fun z => w |z| * D |T z|) μ) :
+    (∫ z, w |z| * D |z| ∂μ) ≤ ∫ z, w |z| * D |T z| ∂μ := by
+  rw [← sub_nonneg, reflection_identity (f := fun z => w |z|) (P := fun z => D |z|)
+    hT hinv h₀ h₁]
+  refine mul_nonneg (by norm_num) (integral_nonneg_of_ae ?_)
+  filter_upwards [hs] with z hz
+  change 0 ≤ (w |z| - w |T z|) * (D |T z| - D |z|)
+  linarith only [pair_order hw hD hz.1 hz.2]
 
 /-- Absolute centered residue is even, including the ties at odd
 multiples of the half-period. -/

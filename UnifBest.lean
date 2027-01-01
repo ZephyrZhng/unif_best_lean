@@ -100,6 +100,7 @@ public import UnifBest.Triangle
 public import UnifBest.TriangleIntegral
 public import UnifBest.TruncateNoise
 public import UnifBest.Truncated
+public import UnifBest.TwoIntervals
 public import UnifBest.UniformChannel
 public import UnifBest.UniformSolution
 public import UnifBest.Width

@@ -13,8 +13,8 @@ import UnifBest.TiltCost
 We use a dual proof of (39). On the residue interval tilt the noise weight
 by `exp (B + H)`, where `B` integrates the excess derivative in (39).
 Choose `H` so that the tilted weight still decreases, the log test
-potential increases, and both `H` and `L - H` increase. These four order
-properties replace rearrangement of the output density.
+potential increases, and both `H` and `L - H` increase. These are the order
+properties of the corrections in (42).
 
 A shift increases the expected log test potential. Thus the symbol at
 zero gives the largest cost. Chebyshev's integral inequality bounds the
