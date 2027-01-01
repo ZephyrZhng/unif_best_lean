@@ -2,7 +2,7 @@
 
 **Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions**, Yihan Zhang. The reference is version 9 of `unif_best.tex`, SHA-256 `779f8756ee87122bc9390c4317e2c209996cf2e0294eb12ede7dd83cf3d784a0`.
 
-Theorem 2 is complete. Theorem 1 and the eight numbered lemmas and propositions in its proof remain open. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
+Theorem 2 and Lemma 3 are complete. Theorem 1 and the seven remaining numbered lemmas and propositions in its proof are open. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
 
 ```mermaid
 flowchart TD
@@ -49,14 +49,22 @@ flowchart TD
 
 [Radius](../UnifBest/Radius.lean) proves the layer-cake identity (18) and moments (19). [Plateau](../UnifBest/Plateau.lean) identifies the maximal plateau, conditional excess density and entropy. [Flat](../UnifBest/Flat.lean) identifies its superlevel lengths, applies the threshold estimates to get (21), and proves both inequalities in (22). [Counterexample](../UnifBest/Counterexample.lean) verifies the plateau-exponential density and strict failure for every integer order at least three near $t=1$ from the left. It suffices to differentiate the lower bound from the first two terms of the translated moment. This has the same value and derivative at one as the full moment.
 
-## The uniform channel and localization
+## The uniform channel — proved
 
-**Lemma 3 (`lem:uniform`).** Prove scaling for the penalized supremum (23) by a change of variables. Derive the dual bound (24) from the golden formula for mutual information. Establish local uniform convergence of the differentiated Gaussian sums, the second moment formula and convexity of $L_v$ in (25)–(27). Periodicity gives (29) for every input symbol. Two obligations from Zhang's earlier uniform noise paper are essential here.
+**Lemma 3 (`lem:uniform`).** [UnifBest.uniform_channel](../UnifBest/UniformSolution.lean) proves (28), uniqueness of the positive multiplier solving the power equation, and the capacity formula. `uniform_capacity_attained` also exhibits an admissible maximizing input with the specified power and output. The open proposition `CapacityStatement` is not used as a premise.
 
-- Lemma 3 there gives strict decrease, continuity and the endpoint limits of $Q_v(\lambda)-v^2/3$.
-- Theorem 1 there gives an input of precisely this power whose output density is $g_{\lambda,v}$. Use attainability to prove equality in (28) and the capacity formula for every $u>0$.
+- [Golden](../UnifBest/Golden.lean) disintegrates the joint law in output-first order, then applies the KL chain rule before converting to real quantities. [TestDensity](../UnifBest/TestDensity.lean) obtains the joint likelihood ratio against input times a positive test density. [Duality](../UnifBest/Duality.lean) proves (23)–(24) for the quadratic-log-growth tests used here, with a separate certificate version for a finite upper bound on symbol costs. A Gaussian test proves that the real supremum is bounded at every positive multiplier.
+- [Theta](../UnifBest/Theta.lean) constructs (25), proves normalization by periodization, differentiates in the multiplier for (26), and proves convexity in (27) by comparing centered exponential sums. [UniformChannel](../UnifBest/UniformChannel.lean) proves (29) and identifies the shortfall for each input as a KL divergence to the test law.
+- For the earlier uniform-channel paper, [CdfOutput](../UnifBest/CdfOutput.lean) proves the uniform-noise convolution formula for arbitrary input laws. [Attainment](../UnifBest/Attainment.lean) constructs Zhang's input CDF using one half of the periodization sum. Pairwise comparison proves monotonicity and a moving-window difference gives the target output. Finite input power follows from finite output and noise powers. This argument requires only the existence of the input law.
+- [Multiplier](../UnifBest/Multiplier.lean) proves strict decrease of $Q_v$ by comparing the two test densities in both directions. The periodic log terms have identical averages. Gaussian domination proves continuity and the limit at infinity. [SmallMultiplier](../UnifBest/SmallMultiplier.lean) proves divergence at zero by showing that the mass of every bounded interval vanishes.
 
-Also prove (8)–(9) by expanding relative entropy and reducing modulo $2v$. Identify the conditional laws on each residue class to certify equality in (9) for the attaining input.
+### Other capacity results already checked
+
+[CapacityBounds](../UnifBest/CapacityBounds.lean) proves `RegularityStatement`, both inequalities in (3), and uniqueness of the entropy minimizer. [GaussianInput](../UnifBest/GaussianInput.lean) applies the golden formula in both orders to get the Gaussian-input lower bound. [HighSNR](../UnifBest/HighSNR.lean) proves (5), the limit of the capacity difference and eventual strict optimality against each fixed competitor.
+
+[Split](../UnifBest/Split.lean) proves (8) and the corresponding formula with the infimum of output divergence. [Residue](../UnifBest/Residue.lean) proves (9) by data processing. [GaussianResidue](../UnifBest/GaussianResidue.lean) proves positivity via characteristic functions and a strict version of the first bound in (3) for uniform noise. [ResidueEquality](../UnifBest/ResidueEquality.lean) proves equality for the candidate output via the periodic likelihood ratio. Thus (10) is equivalent to (33) by `IsNoise.goal_iff_target`. Both strict comparisons remain open in general.
+
+## Localization — open
 
 **Lemma 4 (`lem:mixture`).** Parametrize (30) by $(t,p)\in(0,1]^2$ as in (31)–(32), with $p=1$ denoting infinite support. Prove the implication from (33) on this family to (33) for every nonuniform competitor.
 
@@ -80,12 +88,6 @@ Also prove (8)–(9) by expanding relative entropy and reducing modulo $2v$. Ide
 
 ## Closing the argument — Theorem 1 (`thm:cap`)
 
-Propositions 8 and 10 cover the whole reduced family, including the common boundary. Apply Lemma 4 and recover (10) using (8)–(9) and attainment. Choose the unique multiplier from Lemma 3. The strict comparison holds even after taking the supremum over inputs. For every nonuniform competitor,
-
-$$
-C(u,f_Z)\le \lambda u+J_\lambda(f_Z)<\lambda u+J(\lambda v^2)=C(u,v).
-$$
-
-Uniformity gives equality in (4) by equality of laws. Record the translation corollary, the high-power comparison (5) from (3) and Gaussian inputs, and the finite-power and limiting gains over Gaussian noise separately.
+[UnifBest.capacity_of_strict_penalized](../UnifBest/UniformSolution.lean) proves the last implication from `StrictPenalizedComparison` to the original `CapacityStatement`. It chooses the unique multiplier from Lemma 3, uses $C(u,f_Z) \le \lambda u + J_\lambda(f_Z)$, and keeps strictness after taking the supremum. The remaining task is to prove (33) by applying Lemma 4 to Propositions 8 and 10, including their common boundary. The translation corollary and the separate statements about the gain over Gaussian noise also need to be recorded.
 
 For final verification, match each numbered result to a checked Lean declaration. Discharge every external step used above by an imported proof or a local proof. Review the types for extra hypotheses as well as the transitive axiom dependencies.

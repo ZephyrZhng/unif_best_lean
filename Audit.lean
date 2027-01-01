@@ -18,7 +18,24 @@ open Lean
 #print axioms UnifBest.entropy_sharp
 #print axioms UnifBest.IsNoise.plateau_flat
 #print axioms UnifBest.Plateau.counterexample
-#check (UnifBest.RegularityStatement : Prop)
+#check (UnifBest.regularity_theorem : UnifBest.RegularityStatement)
+#print axioms UnifBest.regularity_theorem
+#print axioms UnifBest.IsNoise.high_snr
+#print axioms UnifBest.uniform_channel
+#print axioms UnifBest.uniform_capacity_attained
+#print axioms UnifBest.uniform_outputLoss_eq_residue
+#check (UnifBest.capacity_of_strict_penalized :
+  UnifBest.StrictPenalizedComparison → UnifBest.CapacityStatement)
+#print axioms UnifBest.capacity_of_strict_penalized
+
+-- Repeat the target without unwrapping a named proposition by hand.
+example (v : ℝ) (hv : 0 < v) (f : ℝ → ℝ) (hf : UnifBest.IsNoise v f)
+    (k : ℕ) (hk : k = 1 ∨ k = 2) :
+    UnifBest.absMoment f k ≤ UnifBest.interpolatedMoment f k ∧
+    (UnifBest.absMoment f k = UnifBest.interpolatedMoment f k ↔
+      UnifBest.law f = UnifBest.uniformLaw (UnifBest.scale f) ∨
+      UnifBest.law f = UnifBest.laplaceLaw (UnifBest.scale f)) :=
+  UnifBest.moment_theorem v hv f hf k hk
 
 run_elab do
   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]

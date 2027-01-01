@@ -2,7 +2,7 @@
 
 This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 9. The [blueprint](docs/Blueprint.md) maps the proofs to manuscript labels and tracks remaining obligations.
 
-**Theorem 2 is proved. Theorem 1 is open.** The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
+**Theorem 2 and Lemma 3 are proved. Theorem 1 is open.** The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
 
 ## Moment interpolation
 
@@ -20,6 +20,19 @@ This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capaci
 ## Channel capacity
 
 [CapacityStatement](UnifBest/Statements.lean) quantifies over **all** input laws with finite second moment at most the power budget. This includes discrete and singular inputs. The comparison and uniqueness must hold at every fixed pair of positive parameters.
+
+[UnifBest.regularity_theorem](UnifBest/CapacityBounds.lean) proves the original `RegularityStatement`, including finite capacity. [UnifBest.uniform_channel](UnifBest/UniformSolution.lean) proves Lemma 3 for all positive parameters. The construction of a maximizing input and the existence and uniqueness of the multiplier have local proofs.
+
+| Paper | Lean proof |
+|---|---|
+| (3), Gaussian bounds and entropy minimizer | [GaussianTest](UnifBest/GaussianTest.lean), [CapacityBounds](UnifBest/CapacityBounds.lean) |
+| (5), high-power limit and eventual strict inequality for each fixed competitor | [GaussianInput](UnifBest/GaussianInput.lean), [HighSNR](UnifBest/HighSNR.lean) |
+| (8)–(10), output divergence, positive residue loss and its attainment | [Split](UnifBest/Split.lean), [Residue](UnifBest/Residue.lean), [GaussianResidue](UnifBest/GaussianResidue.lean), [ResidueEquality](UnifBest/ResidueEquality.lean) |
+| (23)–(24), scaling, KL chain rule and test densities | [Golden](UnifBest/Golden.lean), [TestDensity](UnifBest/TestDensity.lean), [Duality](UnifBest/Duality.lean) |
+| (25)–(29), periodized Gaussian and the dual certificate | [Theta](UnifBest/Theta.lean), [UniformChannel](UnifBest/UniformChannel.lean) |
+| Lemma 3, construction and multiplier | [CdfOutput](UnifBest/CdfOutput.lean), [Attainment](UnifBest/Attainment.lean), [SmallMultiplier](UnifBest/SmallMultiplier.lean), [Multiplier](UnifBest/Multiplier.lean), [UniformSolution](UnifBest/UniformSolution.lean) |
+
+The remaining input to [`capacity_of_strict_penalized`](UnifBest/UniformSolution.lean) is `StrictPenalizedComparison`, equation (33) for every nonuniform competitor. The manuscript addresses it by localization and separate comparisons at high and low multipliers. Lemmas 4, 5, 7 and 9 and Propositions 6, 8 and 10 remain open.
 
 ## Reproduce the checks
 
