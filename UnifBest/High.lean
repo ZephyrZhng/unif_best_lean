@@ -14,7 +14,8 @@ public import UnifBest.UniformChannel
 
 For a noise with a plateau, (44) bounds the fractional gain from matching
 the variance. In the high multiplier range this pays for the triangular
-error in (45). Lemma 5 supplies (35) in both cases. We still need (39).
+error in (45). Lemma 5 supplies (35) in both cases. The application in
+`Support` supplies (39) for both support types.
 -/
 
 public section

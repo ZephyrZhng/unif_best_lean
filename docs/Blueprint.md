@@ -2,7 +2,7 @@
 
 **Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions**, Yihan Zhang. The reference is version 9 of `unif_best.tex`, SHA-256 `779f8756ee87122bc9390c4317e2c209996cf2e0294eb12ede7dd83cf3d784a0`.
 
-Theorem 2, Lemmas 3, 5 and 7, and Propositions 6 and 8 are complete. Theorem 1 and the three remaining numbered lemmas and propositions in its proof are open. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
+Theorem 2, Lemmas 3, 5, 7 and 9, and Propositions 6, 8 and 10 are complete. Lemma 4 and Theorem 1 are open. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
 
 ```mermaid
 flowchart TD
@@ -68,7 +68,7 @@ flowchart TD
 
 **Lemma 4 (`lem:mixture`).** Parametrize (30) by $(t,p)\in(0,1]^2$ as in (31)–(32), with $p=1$ denoting infinite support. Prove the implication from (33) on this family to (33) for every nonuniform competitor.
 
-1. Prove strict convexity of (34) along admissible mixtures using convexity of mutual information in the channel. Use Theorem 2 to bound density peaks and obtain the minimum entropy bound in (3) via (7). Combine this with Gaussian maximum entropy to restrict the power uniformly. Apply the entropy continuity result of Ghourchian, Gohari and Amini, Theorem 1, together with $L^1$ contraction under convolution.
+1. [ChannelConvex](../UnifBest/ChannelConvex.lean) derives convexity of the penalized capacity by data processing for KL divergence. [NoiseDistance](../UnifBest/NoiseDistance.lean) gives a uniform bound, continuity and the strict convexity deficit of the squared distance. [ScaleCapacity](../UnifBest/ScaleCapacity.lean) handles dilations up to almost-everywhere equality. Use Theorem 2 to bound density peaks and obtain the minimum entropy bound in (3) via (7). Combine this with Gaussian maximum entropy to restrict the power uniformly. Apply the entropy continuity result of Ghourchian, Gohari and Amini, Theorem 1, together with $L^1$ contraction under convolution.
 2. On bounded support, formalize the compactness and decomposition arguments of Madiman, Nayar and Tkocz, Section IV, Steps I, III and IV. Remove the cutoff by truncation and variance restoration.
 3. Extend the rescaled family continuously to the closed parameter square. The edges $t=0$ and $p=0$ give the uniform law. Use compactness and Lemma 3 to send the perturbed maximizers to that law. Retain the squared distance term until after division by the perturbation size to obtain uniqueness.
 
@@ -93,9 +93,13 @@ flowchart TD
 
 [IsNoise.high_multiplier](../UnifBest/Support.lean) combines the two cases of [High](../UnifBest/High.lean) with the specialization of (39) to the piecewise linear potential in [ExponentialSupport](../UnifBest/ExponentialSupport.lean). Both include the boundary $2\lambda\lVert R\rVert_3=\gamma$. The finite case derives $v<c$ from positive gain.
 
-**Lemma 9 (`lem:peak`).** Equation (46) is proved in [ExponentialTail](../UnifBest/ExponentialTail.lean). For $0<t\le1/2$, use (18), (24) and (29) with the peak-matched test density. Pair the second derivatives at equal displacements in (48). The linear Taylor term averages to zero. Justify (49) by the finite third moment, bound both one-sided remainders and sum over residues modulo two to obtain (47).
+**Lemma 9 (`lem:peak`) — proved.** [Peak](../UnifBest/Peak.lean) proves (47) for every positive multiplier and $0<t\le 1/2$.
 
-**Proposition 10 (`prop:low`) — partial.** [TailParameters](../UnifBest/TailParameters.lean) identifies the right slope, excess variance and entropy. [LowLarge](../UnifBest/LowLarge.lean) proves the entropy gap (50) and controls the loss with an exponential bound on the Lambert series. [LowSmall](../UnifBest/LowSmall.lean) proves the two-cost estimate for smaller tail masses. [Low](../UnifBest/Low.lean) proves the comparison for $t\ge1/2$ and gives the implication from (47) for $t\le1/2$.
+1. [PeakTest](../UnifBest/PeakTest.lean) rewrites the test with matching peak as an average over levels. [Curvature](../UnifBest/Curvature.lean) proves nonnegativity, periodicity and the exact integral in (48). [WindowTaylor](../UnifBest/WindowTaylor.lean) handles both signs of the displacement.
+2. [RadiusVariance](../UnifBest/RadiusVariance.lean) proves the centered second moment identity and the finite third moment used by [IntegratedRemainder](../UnifBest/IntegratedRemainder.lean) to exchange the two integrals. The mean radius is one, cancelling the linear term in (49).
+3. [OneSided](../UnifBest/OneSided.lean) bounds both one-sided second moments, including the atom at the finite cutoff. [RemainderBound](../UnifBest/RemainderBound.lean) uses the signed difference and the periodic curvature to obtain the constant in (47).
+
+**Proposition 10 (`prop:low`) — proved.** [TailParameters](../UnifBest/TailParameters.lean) identifies the right slope, excess variance and entropy. [LowLarge](../UnifBest/LowLarge.lean) proves the entropy gap (50) and controls the loss with an exponential bound on the Lambert series. [LowSmall](../UnifBest/LowSmall.lean) proves the two-cost estimate for smaller tail masses. [Low](../UnifBest/Low.lean) proves the comparison for $t\ge1/2$ and supplies the implication from (47) for $t\le1/2$. [Peak](../UnifBest/Peak.lean) discharges (47) and proves `IsNoise.low_multiplier` and `reduced_comparison`, covering both endpoints and the shared boundary of the multiplier ranges.
 
 ## Closing the argument — Theorem 1 (`thm:cap`)
 

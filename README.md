@@ -2,7 +2,7 @@
 
 This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 9. The [blueprint](docs/Blueprint.md) maps the proofs to manuscript labels and tracks remaining obligations.
 
-**Theorem 2, Lemmas 3, 5 and 7, and Propositions 6 and 8 are proved. Theorem 1 is open.** The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
+**Theorem 2, Lemmas 3, 5, 7 and 9, and Propositions 6, 8 and 10 are proved. Lemma 4 and Theorem 1 are open.** The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
 
 ## Moment interpolation
 
@@ -42,11 +42,11 @@ This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capaci
 
 [Proposition 6](UnifBest/Support.lean) proves (39) for finite and infinite supports without a log-concavity hypothesis. The proof uses a dual test density and Hoeffding's lemma. [Proposition 8](UnifBest/Support.lean) applies (39) and Lemma 5 to the normalized family, including the boundary of the high multiplier range.
 
-[Proposition 10](UnifBest/Low.lean) is proved for tail mass at least one half. The remaining case follows from the peak comparison in Lemma 9.
+[Lemma 9 and Proposition 10](UnifBest/Peak.lean) prove the peak estimate (47) and the low multiplier comparison. Together the two multiplier ranges give `UnifBest.reduced_comparison`, the hypothesis of Lemma 4.
 
 ## Remaining work
 
-The remaining input to [`capacity_of_strict_penalized`](UnifBest/UniformSolution.lean) is `StrictPenalizedComparison`, equation (33) for every nonuniform competitor. The manuscript addresses it by localization and separate comparisons at high and low multipliers. Lemmas 4 and 9 and Proposition 10 remain open.
+[Lemma 4](docs/Blueprint.md#localization--open) must extend (33) to every nonuniform symmetric log-concave competitor. [ChannelConvex](UnifBest/ChannelConvex.lean), [NoiseDistance](UnifBest/NoiseDistance.lean) and [ScaleCapacity](UnifBest/ScaleCapacity.lean) prove convexity of the penalized capacity, strict convexity of the perturbation and the scaling identity. The conclusion of Lemma 4 is exactly the input to [`capacity_of_strict_penalized`](UnifBest/UniformSolution.lean).
 
 ## Reproduce the checks
 

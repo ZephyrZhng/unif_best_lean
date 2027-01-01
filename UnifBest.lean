@@ -6,9 +6,11 @@ public import UnifBest.BoundedNoise
 public import UnifBest.BoundedTest
 public import UnifBest.CapacityBounds
 public import UnifBest.CdfOutput
+public import UnifBest.ChannelConvex
 public import UnifBest.CompactNoise
 public import UnifBest.Comparison
 public import UnifBest.Counterexample
+public import UnifBest.Curvature
 public import UnifBest.Drop
 public import UnifBest.DropSeries
 public import UnifBest.Duality
@@ -28,6 +30,7 @@ public import UnifBest.Golden
 public import UnifBest.High
 public import UnifBest.HighSNR
 public import UnifBest.Induction
+public import UnifBest.IntegratedRemainder
 public import UnifBest.Interpolation
 public import UnifBest.Jacobi
 public import UnifBest.JacobiFinite
@@ -41,13 +44,20 @@ public import UnifBest.LowSmall
 public import UnifBest.Model
 public import UnifBest.Moments
 public import UnifBest.Multiplier
+public import UnifBest.NoiseDistance
+public import UnifBest.OneSided
+public import UnifBest.Peak
+public import UnifBest.PeakTest
 public import UnifBest.Plateau
 public import UnifBest.Radius
+public import UnifBest.RadiusVariance
 public import UnifBest.Regularity
+public import UnifBest.RemainderBound
 public import UnifBest.RemainderKernel
 public import UnifBest.Residue
 public import UnifBest.ResidueEquality
 public import UnifBest.ResidueTilt
+public import UnifBest.ScaleCapacity
 public import UnifBest.ShiftCertificate
 public import UnifBest.ShiftOrder
 public import UnifBest.Slope
@@ -75,3 +85,4 @@ public import UnifBest.UniformSolution
 public import UnifBest.Width
 public import UnifBest.WidthCalculus
 public import UnifBest.Widths
+public import UnifBest.WindowTaylor

@@ -37,6 +37,14 @@ open Lean
 #print axioms UnifBest.IsNoise.high_multiplier
 #print axioms UnifBest.IsNoise.low_large_tail
 #print axioms UnifBest.IsNoise.low_of_peak
+#print axioms UnifBest.IsNoise.peak
+#print axioms UnifBest.IsNoise.low_multiplier
+#print axioms UnifBest.reduced_comparison
+#print axioms UnifBest.IsNoise.window_remainder
+#print axioms UnifBest.IsNoise.one_sided_bounds
+#print axioms UnifBest.penalizedCapacity_convex
+#print axioms UnifBest.IsNoise.noiseDistance_strict
+#print axioms UnifBest.IsNoise.penalizedCapacity_scale
 
 -- Repeat the target without unwrapping a named proposition by hand.
 example (v : ℝ) (hv : 0 < v) (f : ℝ → ℝ) (hf : UnifBest.IsNoise v f)
