@@ -44,17 +44,12 @@ theorem jointLaw_with_test (μ : Measure ℝ) [IsProbabilityMeasure μ]
   funext p
   rw [Pi.mul_apply, ← ENNReal.ofReal_mul (hpos _).le, mul_div_cancel₀ _ (hpos _).ne']
 
-namespace BoundedNoise
-
-variable (h : BoundedNoise f)
-include h
-
-theorem llr_jointLaw_ae (μ : Measure ℝ) [IsProbabilityMeasure μ]
+theorem llr_jointLaw_ae_of_density (μ : Measure ℝ) [IsProbabilityMeasure μ]
+    (hf : Measurable f) (hnf : ∀ z, 0 ≤ f z)
     (hq : Measurable q) (hpos : ∀ z, 0 < q z) (hp : IsProbabilityMeasure (law q)) :
     (fun p : ℝ × ℝ => llr (jointLaw μ (law f)) (μ.prod (law q)) (p.1, p.1 + p.2))
       =ᵐ[μ.prod (law f)] fun p => log (f p.2) - log (q (p.1 + p.2)) := by
   let R (p : ℝ × ℝ) := ENNReal.ofReal (f (p.2 - p.1) / q p.2)
-  have hf := h.measurable
   have hm : Measurable R := by unfold R; fun_prop
   have ha : jointLaw μ (law f) ≪ μ.prod (law q) := by
     rw [jointLaw_with_test μ hf hq hpos]
@@ -73,23 +68,34 @@ theorem llr_jointLaw_ae (μ : Measure ℝ) [IsProbabilityMeasure μ]
   simp only [R, add_sub_cancel_left, ENNReal.ofReal_ne_zero_iff, div_pos_iff_of_pos_right
     (hpos _)] at hr' hs'
   simp only [llr_def]
-  rw [hr', ENNReal.toReal_ofReal (div_nonneg (h.nonneg _) (hpos _).le),
+  rw [hr', ENNReal.toReal_ofReal (div_nonneg (hnf _) (hpos _).le),
     log_div hs'.ne' (hpos _).ne']
 
+private theorem entropy_integral (hmf : Measurable f) (hnf : ∀ z, 0 ≤ f z)
+    (he : Integrable (fun z => f z * log (f z))) :
+    Integrable (fun z => log (f z)) (law f) ∧
+    (∫ z, log (f z) ∂law f) = -entropy f := by
+  rw [law, integrable_withDensity_iff_integrable_smul' hmf.ennreal_ofReal
+    (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top),
+    integral_withDensity_eq_integral_toReal_smul hmf.ennreal_ofReal
+    (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
+  simp only [ENNReal.toReal_ofReal (hnf _), smul_eq_mul, entropy, neg_neg]
+  exact ⟨he, trivial⟩
+
 /-- The integrated test divergence is finite, with no density restriction on μ. -/
-theorem klDiv_test (hq : Measurable q) (hpos : ∀ z, 0 < q z)
+theorem klDiv_test_of_density (hmf : Measurable f) (hnf : ∀ z, 0 ≤ f z)
+    (hprob : IsProbabilityMeasure (law f)) (hent : Integrable (fun z => f z * log (f z)))
+    (hq : Measurable q) (hpos : ∀ z, 0 < q z)
     (hp : IsProbabilityMeasure (law q))
     (hi : Integrable (fun p : ℝ × ℝ => log (q (p.1 + p.2))) (μ.prod (law f))) :
     klDiv (jointLaw μ (law f)) (μ.prod (law q)) < ⊤ ∧
     (klDiv (jointLaw μ (law f)) (μ.prod (law q))).toReal =
       -entropy f - ∫ p : ℝ × ℝ, log (q (p.1 + p.2)) ∂μ.prod (law f) := by
-  let := h.probability
   have ha : jointLaw μ (law f) ≪ μ.prod (law q) := by
-    rw [jointLaw_with_test μ h.measurable hq hpos]
+    rw [jointLaw_with_test μ hmf hq hpos]
     exact withDensity_absolutelyContinuous _ _
-  have hl := h.llr_jointLaw_ae μ hq hpos hp
-  have hf : Integrable (fun z => log (f z)) (law f) :=
-    h.integrable_mul_iff.mp h.integrable_entropy
+  have hl := llr_jointLaw_ae_of_density μ hmf hnf hq hpos hp
+  obtain ⟨hf, he⟩ := entropy_integral hmf hnf hent
   have hm : AEMeasurable (fun p : ℝ × ℝ => (p.1, p.1 + p.2)) (μ.prod (law f)) := by fun_prop
   have hmeas := (measurable_llr (jointLaw μ (law f)) (μ.prod (law q))).aestronglyMeasurable
     (μ := jointLaw μ (law f))
@@ -99,7 +105,26 @@ theorem klDiv_test (hq : Measurable q) (hpos : ∀ z, 0 < q z)
   refine (integral_map hm hmeas).trans ?_
   rw [integral_congr_ae hl,
     integral_sub (hf.comp_snd μ) hi, integral_fun_snd (fun z => log (f z)),
-    probReal_univ, one_smul, entropy, neg_neg, h.integral_mul (fun z => log (f z))]
+    probReal_univ, one_smul, he]
+
+namespace BoundedNoise
+
+variable (h : BoundedNoise f)
+include h
+
+theorem llr_jointLaw_ae (μ : Measure ℝ) [IsProbabilityMeasure μ]
+    (hq : Measurable q) (hpos : ∀ z, 0 < q z) (hp : IsProbabilityMeasure (law q)) :
+    (fun p : ℝ × ℝ => llr (jointLaw μ (law f)) (μ.prod (law q)) (p.1, p.1 + p.2))
+      =ᵐ[μ.prod (law f)] fun p => log (f p.2) - log (q (p.1 + p.2)) :=
+  llr_jointLaw_ae_of_density μ h.measurable h.nonneg hq hpos hp
+
+theorem klDiv_test (hq : Measurable q) (hpos : ∀ z, 0 < q z)
+    (hp : IsProbabilityMeasure (law q))
+    (hi : Integrable (fun p : ℝ × ℝ => log (q (p.1 + p.2))) (μ.prod (law f))) :
+    klDiv (jointLaw μ (law f)) (μ.prod (law q)) < ⊤ ∧
+    (klDiv (jointLaw μ (law f)) (μ.prod (law q))).toReal =
+      -entropy f - ∫ p : ℝ × ℝ, log (q (p.1 + p.2)) ∂μ.prod (law f) :=
+  klDiv_test_of_density h.measurable h.nonneg h.probability h.integrable_entropy hq hpos hp hi
 
 theorem information_le_test (hq : Measurable q) (hpos : ∀ z, 0 < q z)
     (hp : IsProbabilityMeasure (law q))

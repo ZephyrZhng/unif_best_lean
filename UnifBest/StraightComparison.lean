@@ -82,7 +82,7 @@ private theorem exp_tail_integral (hγ : 0 < γ) (a c : ℝ) :
   rw [integral_div, integral_exp_mul_Ioi (neg_lt_zero.mpr hγ)]
   ring
 
-private theorem exp_interval (hγ : 0 < γ) (hac : a ≤ c) :
+theorem exp_interval (hγ : 0 < γ) (hac : a ≤ c) :
     (∫ z in Ioc a c, exp (-γ * (z - a))) = (1 - exp (-γ * (c - a))) / γ := by
   have hi : IntegrableOn (fun z => exp (-γ * (z - a))) (Ioi a) := by
     simp_rw [mul_sub, exp_sub]
@@ -90,10 +90,10 @@ private theorem exp_interval (hγ : 0 < γ) (hac : a ≤ c) :
   rw [← intervalIntegral.integral_of_le hac, ← intervalIntegral.integral_Ioi_sub_Ioi hi hac,
     exp_tail_integral hγ, exp_tail_integral hγ, sub_self, mul_zero, exp_zero, sub_div]
 
-private noncomputable def capped (a c γ z : ℝ) : ℝ :=
+@[expose] noncomputable def capped (a c γ z : ℝ) : ℝ :=
   if |z| ≤ c then exp (-γ * max (|z| - a) 0) / 2 else 0
 
-private theorem capped_concave (a c : ℝ) (hγ : 0 < γ) :
+theorem capped_concave (a c : ℝ) (hγ : 0 < γ) :
     ConcaveOn ℝ {x | 0 < capped a c γ x} (fun x => log (capped a c γ x)) := by
   have he : {x | 0 < capped a c γ x} = Icc (-c) c := by
     ext x
@@ -168,7 +168,7 @@ private theorem capped_mass (h : IsNoise v f) (ha : 0 ≤ a) (hac : a < c) (hfa 
   rw [mul_comm γ, ← neg_mul]
   exact hi
 
-private theorem capped_form (ha : 0 ≤ a) (ha' : a < 1) (hac : a < c) (hγ : 0 < γ)
+theorem capped_form (ha : 0 ≤ a) (ha' : a < 1) (hac : a < c) (hγ : 0 < γ)
     (hm : γ * (1 - a) = 1 - exp (-(γ * (c - a)))) :
     ExponentialTail (capped a c γ) (1 - a) (γ * (1 - a)) := by
   have ht := sub_pos.mpr ha'

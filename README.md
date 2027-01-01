@@ -41,17 +41,21 @@ Import `UnifBest` and open the `UnifBest` namespace to use these results. [Audit
 | Paper | Lean proof |
 |---|---|
 | (3), Gaussian bounds and entropy minimizer | [GaussianTest](UnifBest/GaussianTest.lean), [CapacityBounds](UnifBest/CapacityBounds.lean) |
-| (5), high-power limit and eventual strict inequality for each fixed competitor | [GaussianInput](UnifBest/GaussianInput.lean), [HighSNR](UnifBest/HighSNR.lean) |
+| (5), high-power limit and eventual strict inequality for each fixed competitor | [GaussianInput](UnifBest/GaussianInput.lean), [GeneralHighSNR](UnifBest/GeneralHighSNR.lean), [HighSNR](UnifBest/HighSNR.lean) |
 | (8)–(10), output divergence, positive residue loss and its attainment | [Split](UnifBest/Split.lean), [Residue](UnifBest/Residue.lean), [GaussianResidue](UnifBest/GaussianResidue.lean), [ResidueEquality](UnifBest/ResidueEquality.lean) |
-| (23)–(24), scaling, KL chain rule and test densities | [Golden](UnifBest/Golden.lean), [TestDensity](UnifBest/TestDensity.lean), [Duality](UnifBest/Duality.lean) |
+| (23)–(24), scaling, KL chain rule and test densities | [Golden](UnifBest/Golden.lean), [TestDensity](UnifBest/TestDensity.lean), [Duality](UnifBest/Duality.lean), [GeneralDual](UnifBest/GeneralDual.lean) |
 | (25)–(29), periodized Gaussian and the dual certificate | [Theta](UnifBest/Theta.lean), [UniformChannel](UnifBest/UniformChannel.lean) |
 | Lemma 3, construction and multiplier | [CdfOutput](UnifBest/CdfOutput.lean), [Attainment](UnifBest/Attainment.lean), [SmallMultiplier](UnifBest/SmallMultiplier.lean), [Multiplier](UnifBest/Multiplier.lean), [UniformSolution](UnifBest/UniformSolution.lean) |
+
+[AsymmetricExample](UnifBest/AsymmetricExample.lean) proves that the comparison can reverse when symmetry is dropped. The centered exponential of variance $\sigma^2$ strictly beats uniform noise of that variance whenever $u\ge 2\sigma^2$. This is a sufficient threshold.
 
 ## Width comparison
 
 [Lemma 5](UnifBest/Width.lean) proves the monotonicity of the periodized Gaussian, the two bounds in (35) including the limit at infinity, and the loss estimate (36). The proof includes a local derivation of the [Jacobi triple product](UnifBest/JacobiLimit.lean).
 
 ## Truncated exponential tails
+
+[ReducedFamily](UnifBest/ReducedFamily.lean) constructs the normalized density for every parameter pair in $(0,1]^2$ and proves uniqueness under the stated endpoint convention.
 
 [Lemma 7](UnifBest/Drop.lean) proves both bounds in (43) on any probability space for a random variable with rate-one exponential survival. [Truncated](UnifBest/Truncated.lean) computes the moments, and [DropSeries](UnifBest/DropSeries.lean) groups the same exceptional terms as the paper in the exponential series. [ExponentialTail](UnifBest/ExponentialTail.lean) identifies the corresponding superlevel lengths and proves (46).
 

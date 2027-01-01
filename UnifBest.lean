@@ -1,5 +1,6 @@
 module
 
+public import UnifBest.AsymmetricExample
 public import UnifBest.Attainment
 public import UnifBest.Basic
 public import UnifBest.BoundedNoise
@@ -33,6 +34,8 @@ public import UnifBest.GaussianGain
 public import UnifBest.GaussianInput
 public import UnifBest.GaussianResidue
 public import UnifBest.GaussianTest
+public import UnifBest.GeneralDual
+public import UnifBest.GeneralHighSNR
 public import UnifBest.Golden
 public import UnifBest.High
 public import UnifBest.HighSNR
@@ -62,6 +65,7 @@ public import UnifBest.PerturbNoise
 public import UnifBest.Plateau
 public import UnifBest.Radius
 public import UnifBest.RadiusVariance
+public import UnifBest.ReducedFamily
 public import UnifBest.Regularity
 public import UnifBest.RemainderBound
 public import UnifBest.RemainderKernel

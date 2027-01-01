@@ -1,5 +1,5 @@
-module
-
+-- Intentionally omit the `module` command. A non-module audit loads the
+-- private part of every imported module, including unused private proofs.
 import Lean
 import UnifBest
 
@@ -49,7 +49,6 @@ open Lean
 #print axioms UnifBest.penalizedCapacity_convex
 #print axioms UnifBest.IsNoise.noiseDistance_strict
 #print axioms UnifBest.IsNoise.penalizedCapacity_scale
-
 #print axioms UnifBest.IsNoise.tendsto_penalizedCapacity
 #print axioms UnifBest.compact_noise_all
 #print axioms UnifBest.IsNoise.approximate_bounded
@@ -62,6 +61,13 @@ open Lean
 #print axioms UnifBest.gaussian_gain_isGreatest
 #print axioms UnifBest.uniform_gaussian_gain_lt
 #print axioms UnifBest.uniform_gaussian_gain_tendsto
+
+#print axioms UnifBest.golden_formula_integral
+#print axioms UnifBest.extended_penalizedCapacity_dual
+#print axioms UnifBest.reduced_family
+#print axioms UnifBest.CenteredDensity.high_snr
+#print axioms UnifBest.asymmetric_counterexample
+#print axioms UnifBest.centeredExponential.uniform_lt_of_two_mul_sq_le
 
 -- Check both main results against explicit statements as well.
 example (u v : ℝ) (hu : 0 < u) (hv : 0 < v) (f : ℝ → ℝ) (hf : UnifBest.IsNoise v f) :
@@ -81,14 +87,23 @@ example (v : ℝ) (hv : 0 < v) (f : ℝ → ℝ) (hf : UnifBest.IsNoise v f)
 run_elab do
   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
   let header := (← getEnv).header
+  if header.isModule then
+    throwError "Audit.lean must load private declarations. Remove the module command."
   let mut checked : Nat := 0
+  let mut privateCount : Nat := 0
+  let mut moduleCount : Nat := 0
   for mod in header.moduleNames, data in header.moduleData do
     if (`UnifBest).isPrefixOf mod then
+      moduleCount := moduleCount + 1
       for decl in data.constNames do
+        if isPrivateName decl then
+          privateCount := privateCount + 1
         for ax in ← collectAxioms decl do
           unless allowed.contains ax do
             throwError "{decl} depends on {ax}"
         checked := checked + 1
   if checked == 0 then
     throwError "No project declarations found"
-  logInfo m!"Checked the axiom dependencies of {checked} declarations."
+  if privateCount == 0 then
+    throwError "No private declarations found. Check the audit import mode."
+  logInfo m!"Checked {checked} declarations ({privateCount} private) in {moduleCount} modules."
