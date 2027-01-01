@@ -2,7 +2,7 @@
 
 **Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions**, Yihan Zhang. The reference is version 9 of `unif_best.tex`, SHA-256 `779f8756ee87122bc9390c4317e2c209996cf2e0294eb12ede7dd83cf3d784a0`.
 
-All ten numbered results below remain proof obligations. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
+Theorem 2 is complete. Theorem 1 and the eight numbered lemmas and propositions in its proof remain open. Numbers and labels refer to the manuscript. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
 
 ```mermaid
 flowchart TD
@@ -36,18 +36,18 @@ flowchart TD
 - Use a measurable, even, log-concave representative of the noise density. Allow zeros, including outside bounded support. Use the essential supremum for the peak and equality of laws or almost everywhere equality of densities for all extremizers. Endpoints of the uniform interval carry no mass.
 - Establish integrability of entropy and finiteness of information before using real-valued identities. Justify each supremum by nonemptiness and an upper bound, or work in extended values until finiteness is proved. Use natural logarithms throughout.
 
-## First milestone — Theorem 2 (`thm:entropy`)
+## Theorem 2 (`thm:entropy`) — proved
 
-Prove (6) for each $k\in\{1,2\}$, including both directions of the equality criterion for each order. Set $m=1/(2\lVert f_Z\rVert_\infty)$ and normalize $U=|Z|/m$.
+[UnifBest.moment_theorem](../UnifBest/Moments.lean) has the exact type `MomentStatement`. The definition remains unchanged. [The audit](../Audit.lean) checks the proof separately from the statement.
 
-1. Show that the rescaled excess in (11) has a nonincreasing log-concave density of peak one. Use a negative secant of the log density to control an unbounded tail. Prove local absolute continuity of the tail scale $d$ and excess entropy $x$ up to every interior threshold and the almost everywhere identities (12). The right slope $q$ may jump.
-2. Derive (14), apply the probability integral transform and prove (15), including the limits at $q=0,1$. Deduce (13). Identify the equality cases $x(0)=0,1$ by recovering the uniform density on $[0,1]$ and the unit exponential, respectively.
-3. Prove the scalar inequality (17) from the exponential series, with strictness in the interior. Start (16) with equality at $k=0$. Compare negative derivatives successively at $k=1,2$, using (12), (13) and (17). Pass to the finite or infinite right endpoint. If $0<x(0)<1$, integrate the strict comparison over a nontrivial interval. Undo the normalization and check both the uniform and Laplace laws directly.
-4. Recover the sharp entropy bound (7) at $k=2$. Retain the logarithmic inequality used to prove (15) for Proposition 10.
+1. [Regularity](../UnifBest/Regularity.lean) identifies the essential peak with the value at zero, establishes continuity on the interior of the positivity set, and proves the integrability claims. For the lower bound on the entropy integrand it uses the second moment and the integrable Gaussian envelope $e^{-z^2}$.
+2. [Tail](../UnifBest/Tail.lean) works in the original spatial coordinates on the positive half-line. The conditional scale is the tail integral divided by the density at the threshold. Its value at zero is $m$. The factors of two cancel from both the scale and the conditional entropy. [Flow](../UnifBest/Flow.lean) proves the two right-derivative identities (12) at every nonnegative threshold with positive tail mass, and (14) by submultiplicativity and an integrated exponential tangent.
+3. [Slope](../UnifBest/Slope.lean) uses the probability integral transform to derive (15), including both endpoints, and (13). [Endpoints](../UnifBest/Endpoints.lean) recovers the uniform law by mass comparison and the Laplace law by an integrating factor. [Examples](../UnifBest/Examples.lean) computes all moments of both laws and proves the converse for any representative.
+4. [Induction](../UnifBest/Induction.lean) proves (16) at each threshold with positive tail mass. The [comparison principle](../UnifBest/TailComparison.lean) stops at an interior point where the left side has dropped below a hypothetical positive violation. This handles finite and infinite supports together. At equality the right derivatives agree. The strict [scalar estimate](../UnifBest/Comparison.lean) (17) forces entropy zero or one. [Moments](../UnifBest/Moments.lean) gives (6) and (7), and [Extremizers](../UnifBest/Extremizers.lean) proves optimality of the coefficient at each fixed variance.
 
-### Superlevel sets and the range of moment orders
+### Superlevel sets and the range of moment orders — proved
 
-At peak $1/2$, construct the random half-length $R$ from a uniform level. Use Tonelli in (18) to obtain (19). Split off the plateau of half-width $a=1-t$. Apply Theorem 2 to the symmetrized, rescaled tail to prove (20)–(22), including $R=1-t+tT$ and $v^2=\mathbb E R^3$. For the counterexamples after (22), take $T$ unit exponential and compare the left derivatives at $t=1$ for every integer $k\ge3$.
+[Radius](../UnifBest/Radius.lean) proves the layer-cake identity (18) and moments (19). [Plateau](../UnifBest/Plateau.lean) identifies the maximal plateau, conditional excess density and entropy. [Flat](../UnifBest/Flat.lean) identifies its superlevel lengths, applies the threshold estimates to get (21), and proves both inequalities in (22). [Counterexample](../UnifBest/Counterexample.lean) verifies the plateau-exponential density and strict failure for every integer order at least three near $t=1$ from the left. It suffices to differentiate the lower bound from the first two terms of the translated moment. This has the same value and derivative at one as the full moment.
 
 ## The uniform channel and localization
 

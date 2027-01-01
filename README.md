@@ -1,32 +1,33 @@
-# unif_best_lean
-Lean formalization of the optimality of uniform noise among symmetric log-concave distributions
+# Uniform noise and symmetric log-concave channels
 
-The reference is Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 9. The [proof blueprint](docs/Blueprint.md) gives the dependencies and the manuscript labels for all ten numbered results.
+This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 9. The [blueprint](docs/Blueprint.md) maps the proofs to manuscript labels and tracks remaining obligations.
 
-## What Lean has checked
+**Theorem 2 is proved. Theorem 1 is open.** The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
 
-The [channel model](UnifBest/Model.lean) and [statements](UnifBest/Statements.lean) compile. **Both main theorems are open.** A definition of a proposition specifies what remains to be proved. The [first seven lemmas](UnifBest/Basic.lean) establish elementary facts about the model, including admissibility of the zero input, invariance under changes on null sets and monotonicity of capacity in the power budget.
+## Moment interpolation
 
-## Where to start reading
+[UnifBest.moment_theorem](UnifBest/Moments.lean) proves `MomentStatement`. For each of the first two absolute moments, equality holds exactly for the uniform and Laplace laws. The proof applies to compact supports as well as unbounded ones. It uses the essential density peak, and its equality cases concern the law, so changes on null sets have no effect.
 
-1. [Theorem 1](UnifBest/Statements.lean#L21) compares capacities at each fixed pair of positive parameters $u,v$. The input can have any Borel probability law with second moment at most $u$. The definition of mutual information takes the product of the input and noise laws before forming the joint law of the input and output. The equality criterion concerns the noise law.
-2. [Theorem 2](UnifBest/Statements.lean#L28) gives an inequality and an equality criterion for **each** of $k=1,2$. Both extremizers are parametrized by the same density peak. The first proof milestone is the argument by conditioning on a tail, including strictness.
-3. [Regularity](UnifBest/Statements.lean#L37) collects further conclusions needed to use real-valued entropies, moments and capacities. These obligations introduce no extra assumptions in either theorem.
+| Paper | Lean proof |
+|---|---|
+| Peak, entropy integrability and half-line normalization | [Regularity](UnifBest/Regularity.lean) |
+| (11)–(15), including both endpoint criteria | [Flow](UnifBest/Flow.lean), [Slope](UnifBest/Slope.lean), [Endpoints](UnifBest/Endpoints.lean) |
+| (16)–(17), including strictness | [Comparison](UnifBest/Comparison.lean), [TailMoments](UnifBest/TailMoments.lean), [TailComparison](UnifBest/TailComparison.lean), [Induction](UnifBest/Induction.lean) |
+| (6)–(7), sharpness and direct checks of the two laws | [Moments](UnifBest/Moments.lean), [Examples](UnifBest/Examples.lean), [Extremizers](UnifBest/Extremizers.lean) |
+| (18)–(22), superlevel lengths and plateau estimates | [Radius](UnifBest/Radius.lean), [Plateau](UnifBest/Plateau.lean), [Flat](UnifBest/Flat.lean) |
+| Counterexamples for every integer order at least three | [Counterexample](UnifBest/Counterexample.lean) |
 
-Two simple tests illustrate what the equality criteria must say. The uniform noise on $[-v,v)$ should attain equality in both theorems. A centered Laplace noise of scale $v/\sqrt{6}$ has the same second moment. It should attain equality in both moment bounds and have strictly smaller capacity at every positive power. Proving these statements about the examples is part of the remaining work.
+## Channel capacity
 
-## Build and audit
+[CapacityStatement](UnifBest/Statements.lean) quantifies over **all** input laws with finite second moment at most the power budget. This includes discrete and singular inputs. The comparison and uniqueness must hold at every fixed pair of positive parameters.
 
-Install [Lean via elan](https://lean-lang.org/install/). From the repository root run
+## Reproduce the checks
+
+With [elan](https://lean-lang.org/install/) installed, run from the repository root
 
 ```sh
 lake exe cache get UnifBest.lean
-lake build
-lake env lean Audit.lean
+./check.sh
 ```
 
-The toolchain and dependency revisions are pinned in `lean-toolchain` and `lake-manifest.json`. No dependency update is required. Keep every project module reachable from `UnifBest.lean`. The [audit](Audit.lean) inspects transitive axiom dependencies of declarations in the imported project modules and permits only `propext`, `Classical.choice` and `Quot.sound`.
-
-## Completion criterion
-
-For each result, compare the formal statement with the manuscript, record where each step of the argument is proved and check its equality cases. Every external mathematical input must have a checked proof in the repository or in a pinned dependency. Any intermediate result conditional on an outstanding step remains explicitly conditional. A successful build and axiom audit alone cannot detect a strengthened hypothesis or an unproved target stated as a definition.
+The compiler and dependencies are pinned. The [check script](check.sh) follows the inventory and replay procedure of [awgn-lean](https://github.com/ZephyrZhng/awgn-lean/blob/main/check.sh). It compares source files with the public imports, builds with warnings as errors, runs [Audit.lean](Audit.lean), and replays each project module through Lean's kernel. The audit checks private declarations as well as public proofs and permits only `propext`, `Classical.choice` and `Quot.sound`. Defining an open proposition does not count as proving it.

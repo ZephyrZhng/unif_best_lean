@@ -13,7 +13,11 @@ definition only. A proof is a separate declaration.
 open Lean
 
 #check (UnifBest.CapacityStatement : Prop)
-#check (UnifBest.MomentStatement : Prop)
+#check (UnifBest.moment_theorem : UnifBest.MomentStatement)
+#print axioms UnifBest.moment_theorem
+#print axioms UnifBest.entropy_sharp
+#print axioms UnifBest.IsNoise.plateau_flat
+#print axioms UnifBest.Plateau.counterexample
 #check (UnifBest.RegularityStatement : Prop)
 
 run_elab do
