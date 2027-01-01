@@ -32,6 +32,11 @@ open Lean
 #print axioms UnifBest.truncated_drop_of_survival
 #print axioms UnifBest.IsNoise.high_finite
 #print axioms UnifBest.IsNoise.high_infinite
+#print axioms UnifBest.support_finite_ae
+#print axioms UnifBest.support_infinite_ae
+#print axioms UnifBest.IsNoise.high_multiplier
+#print axioms UnifBest.IsNoise.low_large_tail
+#print axioms UnifBest.IsNoise.low_of_peak
 
 -- Repeat the target without unwrapping a named proposition by hand.
 example (v : ℝ) (hv : 0 < v) (f : ℝ → ℝ) (hf : UnifBest.IsNoise v f)

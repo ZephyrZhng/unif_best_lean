@@ -44,9 +44,9 @@ theorem jointLaw_with_test (μ : Measure ℝ) [IsProbabilityMeasure μ]
   funext p
   rw [Pi.mul_apply, ← ENNReal.ofReal_mul (hpos _).le, mul_div_cancel₀ _ (hpos _).ne']
 
-namespace IsNoise
+namespace BoundedNoise
 
-variable (h : IsNoise v f)
+variable (h : BoundedNoise f)
 include h
 
 theorem llr_jointLaw_ae (μ : Measure ℝ) [IsProbabilityMeasure μ]
@@ -110,5 +110,34 @@ theorem information_le_test (hq : Measurable q) (hpos : ∀ z, 0 < q z)
   obtain ⟨ht, he⟩ := h.klDiv_test hq hpos hp hi
   exact (ENNReal.toReal_mono ht.ne (information_le_klDiv μ (law f) (law q))).trans_eq he
 
+end BoundedNoise
+
+namespace IsNoise
+
+variable (h : IsNoise v f)
+include h
+
+theorem llr_jointLaw_ae (μ : Measure ℝ) [IsProbabilityMeasure μ]
+    (hq : Measurable q) (hpos : ∀ z, 0 < q z) (hp : IsProbabilityMeasure (law q)) :
+    (fun p : ℝ × ℝ => llr (jointLaw μ (law f)) (μ.prod (law q)) (p.1, p.1 + p.2))
+      =ᵐ[μ.prod (law f)] fun p => log (f p.2) - log (q (p.1 + p.2)) :=
+  h.boundedNoise.llr_jointLaw_ae μ hq hpos hp
+
+theorem klDiv_test (hq : Measurable q) (hpos : ∀ z, 0 < q z)
+    (hp : IsProbabilityMeasure (law q))
+    (hi : Integrable (fun p : ℝ × ℝ => log (q (p.1 + p.2))) (μ.prod (law f))) :
+    klDiv (jointLaw μ (law f)) (μ.prod (law q)) < ⊤ ∧
+    (klDiv (jointLaw μ (law f)) (μ.prod (law q))).toReal =
+      -entropy f - ∫ p : ℝ × ℝ, log (q (p.1 + p.2)) ∂μ.prod (law f) :=
+  h.boundedNoise.klDiv_test hq hpos hp hi
+
+theorem information_le_test (hq : Measurable q) (hpos : ∀ z, 0 < q z)
+    (hp : IsProbabilityMeasure (law q))
+    (hi : Integrable (fun p : ℝ × ℝ => log (q (p.1 + p.2))) (μ.prod (law f))) :
+    (information μ (law f)).toReal ≤
+      -entropy f - ∫ p : ℝ × ℝ, log (q (p.1 + p.2)) ∂μ.prod (law f) :=
+  h.boundedNoise.information_le_test hq hpos hp hi
+
 end IsNoise
+
 end UnifBest
