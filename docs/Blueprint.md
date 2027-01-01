@@ -1,6 +1,8 @@
 # Proof blueprint
 
-**Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions**, Yihan Zhang. The reference is version 10 of `unif_best.tex`, SHA-256 `95c696c1e7f7eb41e52e6f3d45f238992b4856658b16f07b2bc1dfd2e6fbc7d9`.
+**Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions**, Yihan Zhang. The current manuscript is version 11, `unif_best.tex`, SHA-256 `8eceeddd9596742314605b0f4376a1c33a1ff458303fcc8577d385eede2da369`.
+
+Version 11 revises only the notation and exposition. All ten statements and the numbering of (1)–(50) agree with the frozen version 10, `unif_best10.tex`, SHA-256 `95c696c1e7f7eb41e52e6f3d45f238992b4856658b16f07b2bc1dfd2e6fbc7d9`.
 
 All ten numbered statements are proved. The [index of declarations](../README.md) gives the entry point for each one. The [equation index](Equations.md) links (1)–(50) to the corresponding Lean declarations. An arrow indicates a step used downstream. In particular, Lemma 4 is an implication. Propositions 8 and 10 supply its premise.
 
@@ -35,6 +37,7 @@ flowchart TD
 Version 10 keeps the ten numbered results and the numbering of all later equations. Within Proposition 6 the labels `eqn:reflection`, `eqn:lift` and `eqn:corrections` replace version 9's `eqn:order`, `eqn:spread` and `eqn:area` respectively. The original model and target statements are unchanged.
 
 - The paper uses $u$ for power, $v$ for the half-width with $v^2=3\sigma^2$, and $\lambda$ for the multiplier. Lean typically writes these as `u`, `v`, `l`. The uniform law uses the half-open interval. Every equality case is independent of the representative of the density.
+- In (8)–(10), $\phi$ denotes the standard normal density and $f_{N_\lambda}(y)=\sqrt{2\lambda}\,\phi(\sqrt{2\lambda}\,y)$. The law of $N_\lambda$ is [`gaussianReference l`](../UnifBest/Split.lean).
 - In (11) the density of $|Z|$ on the positive half-line is $2f$. Lean's `tail` integrates $f$. The factor of two cancels in $d(b)$ and $x(b)$, and both sides of (16) are divided by two. For superlevel sets the uniform random level is scaled to $(0,1)$. The two conventions give the same random radius.
 - The paper cites Zhang for the input distribution function and the range of $Q_v$, Ghourchian, Gohari and Amini for uniform continuity of entropy, and Jacobi's triple product for (37). Lean proves the required instances. The scope is the paper's results and the supporting arguments they use. The cited works' broader results are background.
 - In (39)–(42) the infinite-support case has its own theorems. Here the residue is the identity, $H=L=0$ and only $B$ is needed. The proof never interprets infinity as a real number. The same convention applies to (35) and (44).

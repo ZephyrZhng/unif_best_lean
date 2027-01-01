@@ -1,6 +1,6 @@
 # Equation index
 
-Each row points to the definitions or results used for the indicated display in version 10. The [blueprint](Blueprint.md) explains the arguments and conventions. The [result index](../README.md) lists the ten numbered theorems, lemmas and propositions.
+Each row points to the definitions or results used for the indicated display in versions 10 and 11. The [blueprint](Blueprint.md) explains the arguments and conventions. The [result index](../README.md) lists the ten numbered theorems, lemmas and propositions.
 
 Names are relative to `UnifBest`. To inspect a statement, import `UnifBest` and use `#check UnifBest.reflection_identity` for example. Some displays require several lemmas. An entry for a definition gives its mathematical meaning. Its properties are proved separately.
 
@@ -14,7 +14,7 @@ Names are relative to `UnifBest`. To inspect a statement, import `UnifBest` and 
 | (6) | `eqn:interpolation` | [`moment_theorem`](../UnifBest/Moments.lean) |
 | (7) | `eqn:sharp` | [`entropy_sharp`](../UnifBest/Moments.lean) |
 | (8) | `eqn:split` | [`IsNoise.information_split`](../UnifBest/Split.lean) |
-| (9) | `eqn:residueloss` | [`residue_loss`](../UnifBest/Residue.lean) |
+| (9) | `eqn:residueloss` | [`outputLaw_residue`](../UnifBest/Residue.lean), [`residue_loss`](../UnifBest/Residue.lean), [`gaussian_residue_loss_pos`](../UnifBest/GaussianResidue.lean) |
 | (10) | `eqn:target` | [`IsNoise.residue_comparison`](../UnifBest/Localization.lean) |
 | (11) | `eqn:excess` | [`tail`](../UnifBest/Tail.lean), [`tailScale`](../UnifBest/Tail.lean), [`tailEntropy`](../UnifBest/Tail.lean) |
 | (12) | `eqn:flow` | [`IsNoise.tailScale_rightDeriv`](../UnifBest/Flow.lean), [`IsNoise.tailEntropy_rightDeriv`](../UnifBest/Flow.lean) |
@@ -26,10 +26,10 @@ Names are relative to `UnifBest`. To inspect a statement, import `UnifBest` and 
 | (18) | `eqn:radius` | [`IsNoise.lintegral_radius`](../UnifBest/Radius.lean) |
 | (19) | `eqn:three` | [`IsNoise.radius_integral`](../UnifBest/Radius.lean), [`IsNoise.radius_sq`](../UnifBest/Radius.lean), [`IsNoise.radius_cube`](../UnifBest/Radius.lean) |
 | (20) | `eqn:tailentropy` | [`IsNoise.plateau_entropy`](../UnifBest/Plateau.lean), [`IsNoise.radius_eq_excessLength`](../UnifBest/Flat.lean) |
-| (21) | `eqn:tailmoments` | [`IsNoise.excessLength_moments`](../UnifBest/Flat.lean) |
+| (21) | `eqn:tailmoments` | [`IsNoise.excessLength_pow`](../UnifBest/Flat.lean), [`IsNoise.excessLength_moments`](../UnifBest/Flat.lean) |
 | (22) | `eqn:flat` | [`IsNoise.flat`](../UnifBest/Flat.lean) |
 | (23) | `eqn:J` | [`penalizedCapacity`](../UnifBest/Duality.lean) |
-| (24) | `eqn:dual` | [`extended_penalizedCapacity_dual`](../UnifBest/GeneralDual.lean) |
+| (24) | `eqn:dual` | [`golden_formula_integral`](../UnifBest/GeneralDual.lean), [`extended_penalizedCapacity_dual`](../UnifBest/GeneralDual.lean) |
 | (25) | `eqn:theta` | [`theta`](../UnifBest/Theta.lean), [`uniformTest`](../UnifBest/Theta.lean) |
 | (26) | `eqn:Q` | [`uniformQ`](../UnifBest/Theta.lean), [`uniformTest_secondMoment`](../UnifBest/Theta.lean) |
 | (27) | `eqn:L` | [`uniformLoss_eq_log_sum`](../UnifBest/Theta.lean), [`uniformLoss_convex`](../UnifBest/Theta.lean) |

@@ -1,6 +1,6 @@
 # Uniform noise and symmetric log-concave channels
 
-This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 10. The [blueprint](docs/Blueprint.md) explains the proofs. The [equation index](docs/Equations.md) links each of the 50 numbered displays to Lean definitions and results.
+This repository formalizes Yihan Zhang's *Uniform Noise Maximizes Channel Capacity Among Symmetric Log-Concave Distributions*, version 11. The [blueprint](docs/Blueprint.md) explains the proofs. The [equation index](docs/Equations.md) links each of the 50 numbered displays to Lean definitions and results.
 
 **All ten numbered results are proved in Lean**, including the equality cases of both main theorems. The [model](UnifBest/Model.lean) and [target statements](UnifBest/Statements.lean) are unchanged from the initial blueprint.
 
